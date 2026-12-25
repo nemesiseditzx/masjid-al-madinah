@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>(function(){try{var m=localStorage.getItem('mm-mode');if(m!=='dark'&&m!=='light'){m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-mode',m);}catch(e){document.documentElement.setAttribute('data-mode','light');}})();</script>
+  <script src="/assets/js/theme.js"></script>
   <title>Masjid Al Madinah — Upper Darby Islamic Center in Upper Darby, PA</title>
   <meta name="description" content="Masjid Al Madinah, Upper Darby Islamic Center — five daily prayers, Jumu’ah, education, dawah and community services at 201 S 69th Street, Upper Darby, PA 19082.">
   <link rel="canonical" href="https://masjid-al-madinah.vercel.app/">
   <meta name="theme-color" content="#2f5d45">
+  
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Masjid Al Madinah">
   <meta property="og:title" content="Masjid Al Madinah — Upper Darby Islamic Center in Upper Darby, PA">
@@ -91,6 +92,7 @@
       </nav>
     </div>
   </header>
+  <div class="mm-alerts" data-alerts hidden></div>
   <main id="main">
 <section class="mm-hero mm-hero--v2" aria-labelledby="hero-title" data-hero>
     <div class="mm-hero__bg" aria-hidden="true" data-hero-bg>
@@ -112,7 +114,7 @@
           <a class="sl-btn sl-btn--primary sl-btn--lg" href="/prayer-times/" data-magnetic>Prayer times<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="sl-btn sl-btn--ghost sl-btn--lg" href="/contact/" data-magnetic>Plan your visit</a>
         </div>
-        <p class="mm-hero__note" data-hero-note><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span>Jumu’ah — Bayan 12:30 PM · Arabic Khutbah 1:10 PM</span></p>
+        <p class="mm-hero__note" data-hero-note><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span>Jumu’ah — Bayan <span data-live="jummah.bayan">12:30 PM</span> · Arabic Khutbah <span data-live="jummah.khutbah">1:10 PM</span></span></p>
       </div>
       <div class="mm-hero__media" data-hero-media>
         <span class="mm-hero__glow" aria-hidden="true"></span>
@@ -146,7 +148,7 @@
         <div class="mm-next">
           <span class="mm-next__label">Next iqamah</span>
           <span class="mm-next__name"><span data-prayer="next-name">Isha</span> · <span data-prayer="next-at">7:30 PM</span></span>
-          <span class="mm-next__count">in <span data-prayer="countdown">110 min</span></span>
+          <span class="mm-next__count">in <span data-prayer="countdown">92 min</span></span>
         </div>
       </div>
       <div class="mm-prayer__tablewrap">
@@ -189,7 +191,7 @@
           </tbody>
         </table>
       </div>
-      <p class="mm-prayer__foot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V11h12v10"/><path d="M12 3c3 3 5 4.6 5 7.2H7C7 7.6 9 6 12 3Z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>Jumu’ah — Bayan <strong>12:30 PM</strong> · Arabic Khutbah <strong>1:10 PM</strong></span></p>
+      <p class="mm-prayer__foot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V11h12v10"/><path d="M12 3c3 3 5 4.6 5 7.2H7C7 7.6 9 6 12 3Z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>Jumu’ah — Bayan <strong><span data-live="jummah.bayan">12:30 PM</span></strong> · Arabic Khutbah <strong><span data-live="jummah.khutbah">1:10 PM</span></strong></span></p>
     </section>
     </div>
   </section>
@@ -208,49 +210,49 @@
       <h2 class="sl-heading" id="activities-title" data-motion-text="words">The masjid, every day of the week</h2>
       <p class="sl-muted mm-head__lead">Nine regular programs and services, from the five daily prayers to interfaith events and dawah.</p>
     </header>
-      <ul class="sl-grid mm-acts">
-        <li class="sl-rise"><div class="mm-act mm-spot" data-tilt="4">
-            <span class="mm-act__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V11h12v10"/><path d="M12 3c3 3 5 4.6 5 7.2H7C7 7.6 9 6 12 3Z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg></span>
+      <ul class="mm-acts mm-acts--plain">
+        <li class="sl-rise"><div class="mm-act">
+            <span class="mm-act__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V11h12v10"/><path d="M12 3c3 3 5 4.6 5 7.2H7C7 7.6 9 6 12 3Z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg></span>
             <h3 class="mm-act__title">Daily Prayers</h3>
             <p class="mm-act__text">Five daily prayers and Jumu’ah, open every day.</p>
           </div></li>
-        <li class="sl-rise"><div class="mm-act mm-spot" data-tilt="4">
-            <span class="mm-act__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.4 5.6 6.1.5-4.6 4 1.4 5.9L12 16.6l-5.3 2.9 1.4-5.9-4.6-4 6.1-.5L12 3.5Z"/></svg></span>
+        <li class="sl-rise"><div class="mm-act">
+            <span class="mm-act__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.4 5.6 6.1.5-4.6 4 1.4 5.9L12 16.6l-5.3 2.9 1.4-5.9-4.6-4 6.1-.5L12 3.5Z"/></svg></span>
             <h3 class="mm-act__title">Jumu’ah Prayer</h3>
             <p class="mm-act__text">Bayan 12:30 PM · Khutbah 1:10 PM.</p>
           </div></li>
-        <li class="sl-rise"><div class="mm-act mm-spot" data-tilt="4">
-            <span class="mm-act__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
+        <li class="sl-rise"><div class="mm-act">
+            <span class="mm-act__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
             <h3 class="mm-act__title">Eid Prayers</h3>
             <p class="mm-act__text">Eid al-Fitr and Eid al-Adha congregations.</p>
           </div></li>
-        <li class="sl-rise"><div class="mm-act mm-spot" data-tilt="4">
-            <span class="mm-act__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg></span>
+        <li class="sl-rise"><div class="mm-act">
+            <span class="mm-act__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg></span>
             <h3 class="mm-act__title">Tafsir, Fiqh & Hadith</h3>
             <p class="mm-act__text">Weekly programs for the community.</p>
           </div></li>
-        <li class="sl-rise"><div class="mm-act mm-spot" data-tilt="4">
-            <span class="mm-act__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.6 20a6.4 6.4 0 0 1 12.8 0"/><path d="M16 5a3.4 3.4 0 0 1 0 6.6"/><path d="M18 14.3a6 6 0 0 1 3.5 5.7"/></svg></span>
+        <li class="sl-rise"><div class="mm-act">
+            <span class="mm-act__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.6 20a6.4 6.4 0 0 1 12.8 0"/><path d="M16 5a3.4 3.4 0 0 1 0 6.6"/><path d="M18 14.3a6 6 0 0 1 3.5 5.7"/></svg></span>
             <h3 class="mm-act__title">Visitation</h3>
             <p class="mm-act__text">Daily and weekly visits to local Muslim brothers.</p>
           </div></li>
-        <li class="sl-rise"><div class="mm-act mm-spot" data-tilt="4">
-            <span class="mm-act__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 5l9 5-9 5-9-5Z"/><path d="M7 12.2v4.4c3 2 7 2 10 0v-4.4"/></svg></span>
+        <li class="sl-rise"><div class="mm-act">
+            <span class="mm-act__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 5l9 5-9 5-9-5Z"/><path d="M7 12.2v4.4c3 2 7 2 10 0v-4.4"/></svg></span>
             <h3 class="mm-act__title">Children’s Education</h3>
             <p class="mm-act__text">Islamic education for Muslim children.</p>
           </div></li>
-        <li class="sl-rise"><div class="mm-act mm-spot" data-tilt="4">
-            <span class="mm-act__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2c-2-1.5-5-2.1-8-1.6v13.6c3-.5 6 0 8 1.6 2-1.6 5-2.1 8-1.6V4.6c-3-.5-6 .1-8 1.6Z"/><path d="M12 6.2v13.6"/></svg></span>
+        <li class="sl-rise"><div class="mm-act">
+            <span class="mm-act__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2c-2-1.5-5-2.1-8-1.6v13.6c3-.5 6 0 8 1.6 2-1.6 5-2.1 8-1.6V4.6c-3-.5-6 .1-8 1.6Z"/><path d="M12 6.2v13.6"/></svg></span>
             <h3 class="mm-act__title">Adult Classes</h3>
             <p class="mm-act__text">Qur’an, tajwid and seerah for adults.</p>
           </div></li>
-        <li class="sl-rise"><div class="mm-act mm-spot" data-tilt="4">
-            <span class="mm-act__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+        <li class="sl-rise"><div class="mm-act">
+            <span class="mm-act__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span>
             <h3 class="mm-act__title">Interfaith Events</h3>
             <p class="mm-act__text">Open houses, tours and dialogue.</p>
           </div></li>
-        <li class="sl-rise"><div class="mm-act mm-spot" data-tilt="4">
-            <span class="mm-act__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 7.6 4 4 0 0 1 19 10.5C19 15.7 12 20 12 20Z"/></svg></span>
+        <li class="sl-rise"><div class="mm-act">
+            <span class="mm-act__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 7.6 4 4 0 0 1 19 10.5C19 15.7 12 20 12 20Z"/></svg></span>
             <h3 class="mm-act__title">Dawah Programs</h3>
             <p class="mm-act__text">Outreach, new Muslim support and materials.</p>
           </div></li>
@@ -264,68 +266,44 @@
       <h2 class="sl-heading" id="services-title" data-motion-text="words">More than a prayer hall</h2>
       <p class="sl-muted mm-head__lead">Marriage and funeral services, classes for children and adults, family support and the ongoing building improvement project.</p>
     </header>
-      <ul class="sl-grid mm-services">
-        <li class="sl-rise">
-          <article class="sl-card mm-service mm-spot" data-tilt="3">
-            <div class="sl-card__body">
-              <span class="mm-service__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V11h12v10"/><path d="M12 3c3 3 5 4.6 5 7.2H7C7 7.6 9 6 12 3Z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg></span>
-              <h3 class="sl-card__title"><a href="/services/#daily-prayers">Daily Prayers</a></h3>
-              <p class="sl-card__desc">Masjid Al Madinah is open every day for the five daily prayers and Jumu’ah prayer.</p>
-              <span class="sl-card__cta" aria-hidden="true">Learn more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </article>
+      <ol class="mm-rows">
+        <li class="mm-row sl-rise">
+          <span class="mm-row__num">01</span>
+          <h3 class="mm-row__title"><a href="/services/#daily-prayers">Daily Prayers</a></h3>
+          <p class="mm-row__text">Masjid Al Madinah is open every day for the five daily prayers and Jumu’ah prayer.</p>
+          <span class="mm-row__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </li>
-        <li class="sl-rise">
-          <article class="sl-card mm-service mm-spot" data-tilt="3">
-            <div class="sl-card__body">
-              <span class="mm-service__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg></span>
-              <h3 class="sl-card__title"><a href="/services/#classes">Classes</a></h3>
-              <p class="sl-card__desc">Daily and weekly classes are held for both adults and children. Learn to memorize the Quran, tajwid, seerah and more.</p>
-              <span class="sl-card__cta" aria-hidden="true">Learn more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </article>
+        <li class="mm-row sl-rise">
+          <span class="mm-row__num">02</span>
+          <h3 class="mm-row__title"><a href="/services/#classes">Classes</a></h3>
+          <p class="mm-row__text">Daily and weekly classes are held for both adults and children. Learn to memorize the Quran, tajwid, seerah and more.</p>
+          <span class="mm-row__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </li>
-        <li class="sl-rise">
-          <article class="sl-card mm-service mm-spot" data-tilt="3">
-            <div class="sl-card__body">
-              <span class="mm-service__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 7.6 4 4 0 0 1 19 10.5C19 15.7 12 20 12 20Z"/></svg></span>
-              <h3 class="sl-card__title"><a href="/services/#marriage">Marriage Services</a></h3>
-              <p class="sl-card__desc">Masjid Al Madinah provides marriage services including counseling and Nikah services. Prior appointment is requested with the Imam.</p>
-              <span class="sl-card__cta" aria-hidden="true">Learn more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </article>
+        <li class="mm-row sl-rise">
+          <span class="mm-row__num">03</span>
+          <h3 class="mm-row__title"><a href="/services/#marriage">Marriage Services</a></h3>
+          <p class="mm-row__text">Masjid Al Madinah provides marriage services including counseling and Nikah services. Prior appointment is requested with the Imam.</p>
+          <span class="mm-row__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </li>
-        <li class="sl-rise">
-          <article class="sl-card mm-service mm-spot" data-tilt="3">
-            <div class="sl-card__body">
-              <span class="mm-service__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.6 20a6.4 6.4 0 0 1 12.8 0"/><path d="M16 5a3.4 3.4 0 0 1 0 6.6"/><path d="M18 14.3a6 6 0 0 1 3.5 5.7"/></svg></span>
-              <h3 class="sl-card__title"><a href="/services/#youth-family">Youth & Family Issues</a></h3>
-              <p class="sl-card__desc">Parenting is hard. There are ways to keep structure and happiness in the family while teaching children respect, discipline and building character.</p>
-              <span class="sl-card__cta" aria-hidden="true">Learn more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </article>
+        <li class="mm-row sl-rise">
+          <span class="mm-row__num">04</span>
+          <h3 class="mm-row__title"><a href="/services/#youth-family">Youth & Family Issues</a></h3>
+          <p class="mm-row__text">Parenting is hard. There are ways to keep structure and happiness in the family while teaching children respect, discipline and building character.</p>
+          <span class="mm-row__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </li>
-        <li class="sl-rise">
-          <article class="sl-card mm-service mm-spot" data-tilt="3">
-            <div class="sl-card__body">
-              <span class="mm-service__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="2.4"/><path d="M12 11.4c-1-3-4-4-5-2s1 4 3 4M12 11.4c1-3 4-4 5-2s-1 4-3 4M12 13v8M12 17c2-2 4-2 5-1M12 17c-2-2-4-2-5-1"/></svg></span>
-              <h3 class="sl-card__title"><a href="/services/#funeral">Funeral Services</a></h3>
-              <p class="sl-card__desc">Masjid Al Madinah is committed to providing quality service and guidance to all Muslims by fulfilling the religious duties of performing proper Islamic burial for their deceased.</p>
-              <span class="sl-card__cta" aria-hidden="true">Learn more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </article>
+        <li class="mm-row sl-rise">
+          <span class="mm-row__num">05</span>
+          <h3 class="mm-row__title"><a href="/services/#funeral">Funeral Services</a></h3>
+          <p class="mm-row__text">Masjid Al Madinah is committed to providing quality service and guidance to all Muslims by fulfilling the religious duties of performing proper Islamic burial for their deceased.</p>
+          <span class="mm-row__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </li>
-        <li class="sl-rise">
-          <article class="sl-card mm-service mm-spot" data-tilt="3">
-            <div class="sl-card__body">
-              <span class="mm-service__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M4 21h16"/></svg></span>
-              <h3 class="sl-card__title"><a href="/services/#improvement">Improvement Project</a></h3>
-              <p class="sl-card__desc">The masjid continues its improvement projects — dome installation and lighting, air-conditioning, roof replacement, lower level renovation, the second floor bathroom relocation, the parking lot, wall, gate and fencing, and the awning.</p>
-              <span class="sl-card__cta" aria-hidden="true">Learn more<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
-          </article>
+        <li class="mm-row sl-rise">
+          <span class="mm-row__num">06</span>
+          <h3 class="mm-row__title"><a href="/services/#improvement">Improvement Project</a></h3>
+          <p class="mm-row__text">The masjid continues its improvement projects — dome installation and lighting, air-conditioning, roof replacement, lower level renovation, the second floor bathroom relocation, the parking lot, wall, gate and fencing, and the awning.</p>
+          <span class="mm-row__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </li>
-      </ul>
+      </ol>
       <p class="mm-center mm-more"><a class="sl-btn sl-btn--ghost sl-btn--md" href="/services/">All services<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     </div>
   </section>
@@ -591,5 +569,6 @@
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/motion.js"></script>
+  
 </body>
 </html>

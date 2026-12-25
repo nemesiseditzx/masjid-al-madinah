@@ -25,8 +25,8 @@ export default function prayerTimes() {
             <p class="mm-eyebrow">Jumu’ah</p>
             <h2 class="mm-heading-sm" id="jummah-title">Friday prayer at the masjid</h2>
             <dl class="mm-deflist">
-              <div><dt>Bayan</dt><dd>${SITE.jummah.bayan}</dd></div>
-              <div><dt>Arabic Khutbah</dt><dd>${SITE.jummah.khutbah}</dd></div>
+              <div><dt>Bayan</dt><dd><span data-live="jummah.bayan">${SITE.jummah.bayan}</span></dd></div>
+              <div><dt>Arabic Khutbah</dt><dd><span data-live="jummah.khutbah">${SITE.jummah.khutbah}</span></dd></div>
             </dl>
             <p class="sl-muted">Jumu’ah prayer is held every Friday. The masjid is open every day for the five daily prayers and Jumu’ah prayer.</p>
           </div>
@@ -77,7 +77,7 @@ export default function prayerTimes() {
         ${sectionHead({ eyebrow: 'Questions', title: 'Prayer time questions', id: 'faq-title' })}
       </div>
       ${faqList([
-        { q: 'When is Jumu’ah prayer?', a: `Jumu’ah Bayan begins at ${SITE.jummah.bayan} and the Arabic Khutbah starts at ${SITE.jummah.khutbah}, every Friday at the masjid.` },
+        { q: 'When is Jumu’ah prayer?', a: `Jumu’ah Bayan begins at <span data-live="jummah.bayan">${SITE.jummah.bayan}</span> and the Arabic Khutbah starts at <span data-live="jummah.khutbah">${SITE.jummah.khutbah}</span>, every Friday at the masjid.` },
         { q: 'Is the masjid open every day?', a: 'Yes. Masjid Al Madinah is open every day for the five daily prayers and Jumu’ah prayer.' },
         { q: 'What are the iqamah times?', a: 'Fajr 6:30 AM · Zuhr 1:00 PM · Asr 3:30 PM · Maghrib three minutes after the adhan · Isha 7:30 PM.' },
         { q: 'How are the prayer times calculated?', a: 'Times are calculated for Upper Darby, PA using ISNA (Fajr 15°, Isha 15°) with the Hanafi Asr, plus the masjid’s precaution of +1 min Fajr, +6 min Zuhr, +1 min Asr, +3 min Maghrib and +1 min Isha.' },

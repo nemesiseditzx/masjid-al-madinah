@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-theme="sage-ivory">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/assets/js/theme.js"></script>
+  <title>Admin — Masjid Al Madinah</title>
+  <meta name="description" content="Admin panel for Masjid Al Madinah — prayer times, iqamah, Jumu’ah and alerts.">
+  <link rel="canonical" href="https://masjid-al-madinah.vercel.app/admin/">
+  <meta name="theme-color" content="#2f5d45">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Masjid Al Madinah">
+  <meta property="og:title" content="Admin — Masjid Al Madinah">
+  <meta property="og:description" content="Admin panel for Masjid Al Madinah — prayer times, iqamah, Jumu’ah and alerts.">
+  <meta property="og:url" content="https://masjid-al-madinah.vercel.app/admin/">
+  <meta property="og:image" content="https://masjid-al-madinah.vercel.app/assets/img/mosque-sheikh.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/logo.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/starloom.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/motion.css">
+  
+</head>
+<body>
+  <a class="sl-sr-only sl-skip" href="#main">Skip to content</a>
+  <div class="mm-progress" data-progress aria-hidden="true"></div>
+  <div class="mm-loader" data-loader aria-hidden="true">
+    <div class="mm-loader__inner">
+      <span class="mm-loader__mark"><svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="16" fill="var(--sl-primary)"/>
+    <circle cx="32" cy="9" r="3" fill="var(--sl-on-primary)"/>
+    <path d="M32 13c5.2 5.6 9.5 10.2 9.5 17.6V42h-19V30.6C22.5 23.2 26.8 18.6 32 13Z" fill="var(--sl-on-primary)"/>
+    <path d="M28 42v-5a4 4 0 0 1 8 0v5Z" fill="var(--sl-primary)"/>
+    <rect x="13" y="42" width="38" height="5" rx="2.5" fill="var(--sl-on-primary)"/>
+    <rect x="45.5" y="20" width="3.6" height="22" rx="1.8" fill="var(--sl-on-primary)"/>
+    <circle cx="47.3" cy="17.6" r="2.4" fill="var(--sl-on-primary)"/>
+  </svg></span>
+      <span class="mm-loader__name">Masjid Al Madinah</span>
+      <span class="mm-loader__ar" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+      <span class="mm-loader__bar"><span data-loader-bar></span></span>
+    </div>
+  </div>
+  <header class="sl-header" data-header>
+    <div class="sl-container sl-header__inner">
+      <a class="mm-brand" href="/" aria-label="Masjid Al Madinah — home">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="16" fill="var(--sl-primary)"/>
+    <circle cx="32" cy="9" r="3" fill="var(--sl-on-primary)"/>
+    <path d="M32 13c5.2 5.6 9.5 10.2 9.5 17.6V42h-19V30.6C22.5 23.2 26.8 18.6 32 13Z" fill="var(--sl-on-primary)"/>
+    <path d="M28 42v-5a4 4 0 0 1 8 0v5Z" fill="var(--sl-primary)"/>
+    <rect x="13" y="42" width="38" height="5" rx="2.5" fill="var(--sl-on-primary)"/>
+    <rect x="45.5" y="20" width="3.6" height="22" rx="1.8" fill="var(--sl-on-primary)"/>
+    <circle cx="47.3" cy="17.6" r="2.4" fill="var(--sl-on-primary)"/>
+  </svg>
+        <span class="mm-brand__text">
+          <span class="mm-brand__name">Masjid Al Madinah</span>
+          <span class="mm-brand__sub">Upper Darby Islamic Center</span>
+        </span>
+      </a>
+      <nav class="sl-nav mm-nav" aria-label="Primary">
+        <a href="/prayer-times/">Prayer times</a>
+        <a href="/about/">About</a>
+        <a href="/education/">Education</a>
+        <a href="/programs/">Programs</a>
+        <a href="/events/">Events</a>
+      </nav>
+      <div class="mm-header__actions">
+        <button class="sl-icon-btn mm-theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+          <span class="mm-theme__sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span class="mm-theme__moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
+        </button>
+        <a class="sl-btn sl-btn--primary sl-btn--sm mm-donate-btn" href="/donate/">Donate</a>
+        <button class="sl-icon-btn mm-menu-btn" type="button" aria-expanded="false" aria-controls="mm-mobile" data-menu-toggle>
+          <span class="mm-menu-open"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+          <span class="mm-menu-close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+          <span class="sl-sr-only">Menu</span>
+        </button>
+      </div>
+    </div>
+    <div class="mm-mobile" id="mm-mobile" hidden>
+      <nav class="sl-container mm-mobile__nav" aria-label="Mobile">
+        <a href="/prayer-times/">Prayer times</a>
+          <a href="/about/">About</a>
+          <a href="/education/">Education</a>
+          <a href="/programs/">Programs</a>
+          <a href="/events/">Events</a>
+        <a class="sl-btn sl-btn--primary sl-btn--md" href="/donate/">Donate to the masjid</a>
+      </nav>
+    </div>
+  </header>
+  <div class="mm-alerts" data-alerts hidden></div>
+  <main id="main">
+
+    <section class="mm-admin">
+      <div class="sl-container mm-admin__inner">
+        <p class="mm-eyebrow">Masjid Al Madinah · Admin</p>
+        <h1 class="mm-page-title">Control room</h1>
+        <p class="mm-admin__lead">Change the prayer calculation, iqamah times, Jumu’ah times and the alert banner — no developer needed. Saved changes go live on the site within a minute.</p>
+
+        <div class="mm-admin__card" id="admin-login">
+          <h2 class="mm-heading-sm">Sign in</h2>
+          <form id="login-form" novalidate>
+            <label class="mm-field" for="login-password"><span>Admin password</span>
+              <input type="password" id="login-password" name="password" autocomplete="current-password" required minlength="6">
+            </label>
+            <div class="mm-admin__actions">
+              <button class="sl-btn sl-btn--primary sl-btn--md" type="submit" id="login-btn">Sign in</button>
+              <span class="mm-admin__status" id="login-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+          <p class="mm-admin__note">Sessions last 8 hours in a secure http-only cookie. After 6 wrong tries the form locks for 10 minutes.</p>
+        </div>
+
+        <div class="mm-admin__panel" id="admin-panel" hidden>
+          <div class="mm-admin__bar">
+            <span class="mm-admin__meta" id="admin-updated"></span>
+            <button class="sl-btn sl-btn--ghost sl-btn--sm" type="button" id="logout-btn">Sign out</button>
+          </div>
+
+          <form id="content-form" novalidate>
+            <fieldset class="mm-admin__set">
+              <legend>Alerts &amp; announcements</legend>
+              <p class="mm-admin__hint">Shown as a banner under the header on every page. Tick <strong>Show</strong> to publish. An empty “Until” means no end date.</p>
+              <div id="alerts-list" class="mm-admin__alerts"></div>
+              <button class="sl-btn sl-btn--ghost sl-btn--sm" type="button" id="add-alert">+ Add alert</button>
+            </fieldset>
+
+            <fieldset class="mm-admin__set">
+              <legend>Prayer time calculation — minutes added (ihtiyat)</legend>
+              <p class="mm-admin__hint">Added to the calculated adhan time. The defaults (+1 / +6 / +1 / +3 / +1) reproduce the masjid’s published table.</p>
+              <div class="mm-admin__grid6">
+                <label class="mm-field mm-field--num"><span>Fajr</span>
+            <input type="number" id="off-fajr" name="off-fajr" min="0" max="30" step="1" inputmode="numeric"></label>
+                <label class="mm-field mm-field--num"><span>Sunrise</span>
+            <input type="number" id="off-sunrise" name="off-sunrise" min="0" max="30" step="1" inputmode="numeric"></label>
+                <label class="mm-field mm-field--num"><span>Zuhr</span>
+            <input type="number" id="off-dhuhr" name="off-dhuhr" min="0" max="30" step="1" inputmode="numeric"></label>
+                <label class="mm-field mm-field--num"><span>Asr</span>
+            <input type="number" id="off-asr" name="off-asr" min="0" max="30" step="1" inputmode="numeric"></label>
+                <label class="mm-field mm-field--num"><span>Maghrib</span>
+            <input type="number" id="off-maghrib" name="off-maghrib" min="0" max="30" step="1" inputmode="numeric"></label>
+                <label class="mm-field mm-field--num"><span>Isha</span>
+            <input type="number" id="off-isha" name="off-isha" min="0" max="30" step="1" inputmode="numeric"></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="mm-admin__set">
+              <legend>Iqamah times</legend>
+              <div class="mm-admin__grid">
+                <label class="mm-field"><span>Fajr iqamah</span>
+            <input type="time" id="iq-fajr" name="iq-fajr"></label>
+                <label class="mm-field"><span>Zuhr iqamah</span>
+            <input type="time" id="iq-dhuhr" name="iq-dhuhr"></label>
+                <label class="mm-field"><span>Asr iqamah</span>
+            <input type="time" id="iq-asr" name="iq-asr"></label>
+                <label class="mm-field"><span>Isha iqamah</span>
+            <input type="time" id="iq-isha" name="iq-isha"></label>
+                <label class="mm-field mm-field--num"><span>Maghrib iqamah — minutes after adhan</span>
+                  <input type="number" id="iq-maghribAfter" name="iq-maghribAfter" min="0" max="60" step="1" inputmode="numeric"></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="mm-admin__set">
+              <legend>Jumu’ah (Friday prayer)</legend>
+              <div class="mm-admin__grid">
+                <label class="mm-field"><span>Bayan time</span>
+                  <input type="text" id="ju-bayan" name="ju-bayan" maxlength="12" placeholder="12:30 PM"></label>
+                <label class="mm-field"><span>Arabic Khutbah time</span>
+                  <input type="text" id="ju-khutbah" name="ju-khutbah" maxlength="12" placeholder="1:10 PM"></label>
+              </div>
+            </fieldset>
+
+            <div class="mm-admin__actions">
+              <button class="sl-btn sl-btn--primary sl-btn--md" type="submit" id="save-btn">Save &amp; publish</button>
+              <span class="mm-admin__status" id="save-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <form id="password-form" class="mm-admin__set" novalidate>
+            <legend>Change the admin password</legend>
+            <div class="mm-admin__grid">
+              <label class="mm-field"><span>Current password</span>
+                <input type="password" id="pw-current" autocomplete="current-password" required></label>
+              <label class="mm-field"><span>New password (10+ characters, no spaces)</span>
+                <input type="password" id="pw-next" autocomplete="new-password" required minlength="10"></label>
+              <label class="mm-field"><span>Repeat new password</span>
+                <input type="password" id="pw-confirm" autocomplete="new-password" required minlength="10"></label>
+            </div>
+            <div class="mm-admin__actions">
+              <button class="sl-btn sl-btn--ghost sl-btn--md" type="submit" id="pw-btn">Change password</button>
+              <span class="mm-admin__status" id="pw-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="sl-footer mm-footer">
+    <div class="sl-container">
+      <div class="mm-footer__top">
+        <div class="mm-footer__intro">
+          <p class="mm-eyebrow">Visit us</p>
+          <p class="sl-footer__statement">Come to prayer.<br><span class="sl-spectrum">Come to success.</span></p>
+          <address class="mm-footer__addr">
+            201 S 69th Street<br>Upper Darby, PA 19082<br>
+            <a href="tel:+16103524313">(610) 352-4313</a> · <a href="mailto:mam.udic@gmail.com">mam.udic@gmail.com</a>
+          </address>
+          <div class="mm-footer__cta">
+            <a class="sl-btn sl-btn--primary sl-btn--md" href="/donate/">Donate</a>
+            <a class="sl-btn sl-btn--ghost sl-btn--md" href="/prayer-times/">Prayer times</a>
+          </div>
+        </div>
+        <div class="mm-footer__cols">
+        <div class="mm-footer__col">
+          <h2 class="mm-footer__col-title">Visit</h2>
+          <ul>
+            <li><a href="/prayer-times/">Prayer times</a></li>
+            <li><a href="/contact/">Contact & directions</a></li>
+            <li><a href="/about/">About the masjid</a></li>
+            <li><a href="/services/">Services</a></li>
+          </ul>
+        </div>
+        <div class="mm-footer__col">
+          <h2 class="mm-footer__col-title">Learn</h2>
+          <ul>
+            <li><a href="/education/">Education</a></li>
+            <li><a href="/ramadan/">Ramadan</a></li>
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/events/">Events</a></li>
+          </ul>
+        </div>
+        <div class="mm-footer__col">
+          <h2 class="mm-footer__col-title">Community</h2>
+          <ul>
+            <li><a href="/programs/">Programs</a></li>
+            <li><a href="/dawah/">Dawah & outreach</a></li>
+            <li><a href="/new-muslims/">New Muslims</a></li>
+            <li><a href="/share-with-ummah/">Share with Ummah</a></li>
+          </ul>
+        </div>
+        <div class="mm-footer__col">
+          <h2 class="mm-footer__col-title">Give</h2>
+          <ul>
+            <li><a href="/donate/">Donate</a></li>
+            <li><a href="/services/#improvement">Improvement project</a></li>
+            <li><a href="https://www.facebook.com/masjidalmadinahupperdarby/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://chat.whatsapp.com/JOpYePIvHEMI4QQmBLEyf6" target="_blank" rel="noopener">WhatsApp community</a></li>
+          </ul>
+        </div>
+        </div>
+      </div>
+      <div class="sl-footer__bottom mm-footer__bottom">
+        <p>© 2026 Masjid Al Madinah · Upper Darby Islamic Center</p>
+        <p><a href="/contact/">Contact</a> · <a href="/about/">About</a> · <a href="/donate/">Donate</a></p>
+      </div>
+      <p class="mm-credit">Content published by masjidalmadinah.org · Redesign by Badhon EditzX</p>
+    </div>
+  </footer>
+  <dialog class="mm-lightbox" data-lightbox aria-label="Photo viewer">
+    <button class="sl-icon-btn mm-lightbox__close" type="button" data-lightbox-close aria-label="Close photo viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <figure class="mm-lightbox__figure">
+      <img alt="" data-lightbox-img hidden>
+      <figcaption data-lightbox-cap></figcaption>
+    </figure>
+  </dialog>
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/motion.js"></script>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

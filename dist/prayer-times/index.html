@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>(function(){try{var m=localStorage.getItem('mm-mode');if(m!=='dark'&&m!=='light'){m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-mode',m);}catch(e){document.documentElement.setAttribute('data-mode','light');}})();</script>
+  <script src="/assets/js/theme.js"></script>
   <title>Prayer times — Masjid Al Madinah</title>
   <meta name="description" content="Daily prayer and iqamah times for Masjid Al Madinah, 201 S 69th Street, Upper Darby, PA 19082. Jumu’ah Bayan 12:30 PM, Arabic Khutbah 1:10 PM.">
   <link rel="canonical" href="https://masjid-al-madinah.vercel.app/prayer-times/">
   <meta name="theme-color" content="#2f5d45">
+  
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Masjid Al Madinah">
   <meta property="og:title" content="Prayer times — Masjid Al Madinah">
@@ -91,6 +92,7 @@
       </nav>
     </div>
   </header>
+  <div class="mm-alerts" data-alerts hidden></div>
   <main id="main">
 
     <section class="mm-page-hero">
@@ -116,7 +118,7 @@
         <div class="mm-next">
           <span class="mm-next__label">Next iqamah</span>
           <span class="mm-next__name"><span data-prayer="next-name">Isha</span> · <span data-prayer="next-at">7:30 PM</span></span>
-          <span class="mm-next__count">in <span data-prayer="countdown">110 min</span></span>
+          <span class="mm-next__count">in <span data-prayer="countdown">92 min</span></span>
         </div>
       </div>
       <div class="mm-prayer__tablewrap">
@@ -159,7 +161,7 @@
           </tbody>
         </table>
       </div>
-      <p class="mm-prayer__foot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V11h12v10"/><path d="M12 3c3 3 5 4.6 5 7.2H7C7 7.6 9 6 12 3Z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>Jumu’ah — Bayan <strong>12:30 PM</strong> · Arabic Khutbah <strong>1:10 PM</strong></span></p>
+      <p class="mm-prayer__foot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V11h12v10"/><path d="M12 3c3 3 5 4.6 5 7.2H7C7 7.6 9 6 12 3Z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>Jumu’ah — Bayan <strong><span data-live="jummah.bayan">12:30 PM</span></strong> · Arabic Khutbah <strong><span data-live="jummah.khutbah">1:10 PM</span></strong></span></p>
     </section>
       </div>
     </section>
@@ -171,8 +173,8 @@
             <p class="mm-eyebrow">Jumu’ah</p>
             <h2 class="mm-heading-sm" id="jummah-title">Friday prayer at the masjid</h2>
             <dl class="mm-deflist">
-              <div><dt>Bayan</dt><dd>12:30 PM</dd></div>
-              <div><dt>Arabic Khutbah</dt><dd>1:10 PM</dd></div>
+              <div><dt>Bayan</dt><dd><span data-live="jummah.bayan">12:30 PM</span></dd></div>
+              <div><dt>Arabic Khutbah</dt><dd><span data-live="jummah.khutbah">1:10 PM</span></dd></div>
             </dl>
             <p class="sl-muted">Jumu’ah prayer is held every Friday. The masjid is open every day for the five daily prayers and Jumu’ah prayer.</p>
           </div>
@@ -229,7 +231,7 @@
     <div class="sl-faq__inner">
       <details class="sl-details">
         <summary>When is Jumu’ah prayer?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <p>Jumu’ah Bayan begins at 12:30 PM and the Arabic Khutbah starts at 1:10 PM, every Friday at the masjid.</p>
+        <p>Jumu’ah Bayan begins at <span data-live="jummah.bayan">12:30 PM</span> and the Arabic Khutbah starts at <span data-live="jummah.khutbah">1:10 PM</span>, every Friday at the masjid.</p>
       </details>
       <details class="sl-details">
         <summary>Is the masjid open every day?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -324,5 +326,6 @@
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/motion.js"></script>
+  
 </body>
 </html>

@@ -36,7 +36,7 @@ export default function contact() {
         <div class="mm-two mm-more">
           <div class="mm-panel sl-rise">
             <h3 class="mm-heading-xs">${icon('clock', { size: 18 })} Visiting hours</h3>
-            <p class="sl-muted">Open every day for the five daily prayers and Jumu’ah prayer. Jumu’ah Bayan begins at ${SITE.jummah.bayan}; the Arabic Khutbah starts at ${SITE.jummah.khutbah}.</p>
+            <p class="sl-muted">Open every day for the five daily prayers and Jumu’ah prayer. Jumu’ah Bayan begins at <span data-live="jummah.bayan">${SITE.jummah.bayan}</span>; the Arabic Khutbah starts at <span data-live="jummah.khutbah">${SITE.jummah.khutbah}</span>.</p>
           </div>
           <div class="mm-panel sl-rise">
             <h3 class="mm-heading-xs">${icon('pin', { size: 18 })} Old masjid location</h3>
@@ -65,7 +65,7 @@ export default function contact() {
             </details>
             <details class="sl-details">
               <summary>Where can I find prayer times?${icon('plus', { size: 20 })}</summary>
-              <p>The <a class="mm-link" href="/prayer-times/">prayer times page</a> shows today’s calculated begins and iqamah times and updates every day. Jumu’ah is Bayan ${SITE.jummah.bayan}, Arabic Khutbah ${SITE.jummah.khutbah}.</p>
+              <p>The <a class="mm-link" href="/prayer-times/">prayer times page</a> shows today’s calculated begins and iqamah times and updates every day. Jumu’ah is Bayan <span data-live="jummah.bayan">${SITE.jummah.bayan}</span>, Arabic Khutbah <span data-live="jummah.khutbah">${SITE.jummah.khutbah}</span>.</p>
             </details>
           </div>
         </div>

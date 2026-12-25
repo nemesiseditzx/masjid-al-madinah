@@ -2,6 +2,12 @@ import { SITE, SERVICES, IMPROVEMENTS } from '../../data/content.mjs';
 import { icon, pageHero, sectionHead, btn } from '../ui.mjs';
 
 export default function services() {
+  const notes = {
+    'marriage': `${icon('phone', { size: 16 })} Appointments: <a class="mm-link" href="${SITE.phoneHref}">${SITE.phone}</a>`,
+    'classes': `${icon('arrow', { size: 16 })} <a class="mm-link" href="/education/">See classes &amp; programs</a>`,
+    'funeral': `${icon('phone', { size: 16 })} Please call the masjid: <a class="mm-link" href="${SITE.phoneHref}">${SITE.phone}</a>`,
+  };
+
   const body = `
     ${pageHero({
       eyebrow: 'Services',
@@ -12,22 +18,19 @@ export default function services() {
 
     <section class="sl-section" aria-label="Service list">
       <div class="sl-container">
-        <ul class="sl-grid mm-services mm-services--full">
+        <ol class="mm-rows mm-rows--page">
           ${SERVICES.map(
-            (s) => `<li class="sl-rise" id="${s.id}">
-            <article class="sl-card mm-service mm-service--anchor">
-              <div class="sl-card__body">
-                <span class="mm-service__icon">${icon(s.icon, { size: 22 })}</span>
-                <h2 class="sl-card__title">${s.title}</h2>
-                <p class="sl-card__desc">${s.text}</p>
-                ${s.id === 'marriage' ? `<p class="mm-service__note">${icon('phone', { size: 16 })} Appointments: <a class="mm-link" href="${SITE.phoneHref}">${SITE.phone}</a></p>` : ''}
-                ${s.id === 'classes' ? `<p class="mm-service__note">${icon('arrow', { size: 16 })} <a class="mm-link" href="/education/">See classes &amp; programs</a></p>` : ''}
-                ${s.id === 'funeral' ? `<p class="mm-service__note">${icon('phone', { size: 16 })} Please call the masjid: <a class="mm-link" href="${SITE.phoneHref}">${SITE.phone}</a></p>` : ''}
-              </div>
-            </article>
+            (s, i) => `<li class="mm-row sl-rise" id="${s.id}">
+            <span class="mm-row__num">${String(i + 1).padStart(2, '0')}</span>
+            <h2 class="mm-row__title">${s.title}</h2>
+            <div class="mm-row__body">
+              <p class="mm-row__text">${s.text}</p>
+              ${notes[s.id] ? `<p class="mm-row__note">${notes[s.id]}</p>` : ''}
+            </div>
+            <span class="mm-row__arrow" aria-hidden="true">${icon(s.icon, { size: 24 })}</span>
           </li>`
           ).join('\n          ')}
-        </ul>
+        </ol>
       </div>
     </section>
 
@@ -36,7 +39,7 @@ export default function services() {
         <div class="mm-two mm-two--wide">
           <div class="sl-rise">
             <p class="mm-eyebrow">Improvement project</p>
-            <h2 class="sl-heading" id="improvement-title">Building work at the masjid</h2>
+            <h2 class="sl-heading" id="improvement-title" data-motion-text="words">Building work at the masjid</h2>
             <p class="sl-muted">Masjid Al Madinah continues with improvement projects. Completed work so far:</p>
             <ul class="mm-checks">
               ${IMPROVEMENTS.map((i) => `<li>${icon('check', { size: 18 })}<span>${i}</span></li>`).join('\n              ')}
@@ -62,10 +65,10 @@ export default function services() {
           lead: 'Classes and programs for children and adults, dawah and outreach, and help for new Muslims.',
           id: 'more-title',
         })}
-        <ul class="sl-grid mm-threeup">
-          <li class="sl-rise"><a class="mm-linkcard" href="/education/">${icon('school', { size: 22 })}<span><strong>Education</strong><span>Sunday School, After School Maktab, online Qur’an class for adults.</span></span>${icon('arrow', { size: 18 })}</a></li>
-          <li class="sl-rise"><a class="mm-linkcard" href="/dawah/">${icon('globe', { size: 22 })}<span><strong>Dawah &amp; outreach</strong><span>Mosque open houses, interfaith events, school and college outreach.</span></span>${icon('arrow', { size: 18 })}</a></li>
-          <li class="sl-rise"><a class="mm-linkcard" href="/new-muslims/">${icon('heart', { size: 22 })}<span><strong>New Muslims</strong><span>Certificates, local support and free resources.</span></span>${icon('arrow', { size: 18 })}</a></li>
+        <ul class="mm-inlinelinks">
+          <li class="sl-rise"><a href="/education/" data-magnetic="0.06">${icon('school', { size: 20 })}<span>Education — Sunday School, After School Maktab, adult Qur’an class</span>${icon('arrow', { size: 18 })}</a></li>
+          <li class="sl-rise"><a href="/dawah/" data-magnetic="0.06">${icon('globe', { size: 20 })}<span>Dawah &amp; outreach — open houses, interfaith events, tours</span>${icon('arrow', { size: 18 })}</a></li>
+          <li class="sl-rise"><a href="/new-muslims/" data-magnetic="0.06">${icon('heart', { size: 20 })}<span>New Muslims — certificates, local support and free resources</span>${icon('arrow', { size: 18 })}</a></li>
         </ul>
       </div>
     </section>`;

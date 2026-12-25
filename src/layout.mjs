@@ -3,7 +3,7 @@ import { icon, logoMark, esc } from './ui.mjs';
 
 const THEME_SCRIPT = `(function(){try{var m=localStorage.getItem('mm-mode');if(m!=='dark'&&m!=='light'){m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-mode',m);}catch(e){document.documentElement.setAttribute('data-mode','light');}})();`;
 
-function head({ title, description, route, siteUrl, ogImage, jsonLd, isHome }) {
+function head({ title, description, route, siteUrl, ogImage, jsonLd, isHome, noindex }) {
   const fullTitle = isHome ? title : `${title} — ${SITE.name}`;
   const canonical = `${siteUrl}${route}`;
   const og = `${siteUrl}${ogImage || '/assets/img/mosque-sheikh.jpg'}`;
@@ -13,11 +13,12 @@ function head({ title, description, route, siteUrl, ogImage, jsonLd, isHome }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>${THEME_SCRIPT}</script>
+  <script src="/assets/js/theme.js"></script>
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${canonical}">
   <meta name="theme-color" content="#2f5d45">
+  ${noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${esc(SITE.name)}">
   <meta property="og:title" content="${esc(fullTitle)}">
@@ -121,8 +122,9 @@ function footer() {
   </footer>`;
 }
 
-export function renderLayout({ route, title, description, body, jsonLd = [], siteUrl, ogImage, isHome = false, bodyClass = '' }) {
-  return `${head({ title, description, route, siteUrl, ogImage, jsonLd, isHome })}
+export function renderLayout({ route, title, description, body, jsonLd = [], siteUrl, ogImage, isHome = false, bodyClass = '', noindex = false, scripts = [] }) {
+  const extraScripts = scripts.map((src) => `<script type="module" src="${src}"></script>`).join('\n  ');
+  return `${head({ title, description, route, siteUrl, ogImage, jsonLd, isHome, noindex })}
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
   <a class="sl-sr-only sl-skip" href="#main">Skip to content</a>
   <div class="mm-progress" data-progress aria-hidden="true"></div>
@@ -135,6 +137,7 @@ export function renderLayout({ route, title, description, body, jsonLd = [], sit
     </div>
   </div>
   ${header(route)}
+  <div class="mm-alerts" data-alerts hidden></div>
   <main id="main">
 ${body}
   </main>
@@ -151,6 +154,7 @@ ${body}
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/motion.js"></script>
+  ${extraScripts}
 </body>
 </html>
 `;

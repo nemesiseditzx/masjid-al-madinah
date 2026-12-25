@@ -26,18 +26,15 @@ export function programsHub() {
     <section class="sl-section" aria-labelledby="programs-title">
       <div class="sl-container">
         ${sectionHead({ eyebrow: 'Explore', title: 'Six programs', lead: 'Pick a program to see what the masjid offers and how to take part.', id: 'programs-title' })}
-        <ul class="sl-grid mm-programgrid">
+        <ol class="mm-rows">
           ${cards
             .map(
-              (c) => `<li class="sl-rise"><article class="sl-card mm-service">
-            <div class="sl-card__body">
-              <span class="mm-service__icon">${icon(c.icon, { size: 22 })}</span>
-              <div class="sl-card__meta"><span class="sl-badge">${c.meta}</span></div>
-              <h3 class="sl-card__title"><a href="${c.href}">${c.title}</a></h3>
-              <p class="sl-card__desc">${c.text}</p>
-              <span class="sl-card__cta" aria-hidden="true">Open${icon('arrow', { size: 16 })}</span>
-            </div>
-          </article></li>`
+              (c, i) => `<li class="mm-row sl-rise">
+            <span class="mm-row__num">${String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mm-row__title"><a href="${c.href}">${c.title}</a></h3>
+            <p class="mm-row__text"><span class="mm-row__tag">${c.meta}</span>${c.text}</p>
+            <span class="mm-row__arrow" aria-hidden="true">${icon('arrowUpRight', { size: 22 })}</span>
+          </li>`
             )
             .join('\n          ')}
         </ul>

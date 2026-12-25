@@ -22,6 +22,7 @@ import { articlesIndex, lastSermon, shaban } from './src/pages/articles.mjs';
 import donate from './src/pages/donate.mjs';
 import contact from './src/pages/contact.mjs';
 import notFound from './src/pages/not-found.mjs';
+import admin from './src/pages/admin.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, 'dist');
@@ -45,6 +46,7 @@ const PAGES = [
   shaban,
   donate,
   contact,
+  admin,
 ];
 
 function rmrf(dir) {
@@ -102,7 +104,7 @@ function build() {
   );
 
   // robots.txt, sitemap.xml, webmanifest
-  const urls = built.filter((r) => r !== '/404.html');
+  const urls = built.filter((r) => r !== '/404.html' && r !== '/admin/');
   fs.writeFileSync(
     path.join(DIST, 'robots.txt'),
     `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`

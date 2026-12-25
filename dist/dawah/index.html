@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>(function(){try{var m=localStorage.getItem('mm-mode');if(m!=='dark'&&m!=='light'){m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-mode',m);}catch(e){document.documentElement.setAttribute('data-mode','light');}})();</script>
+  <script src="/assets/js/theme.js"></script>
   <title>Dawah &amp; outreach — Masjid Al Madinah</title>
   <meta name="description" content="The Dawah and Outreach Program at Masjid Al Madinah — mosque open houses, interfaith events, school and college outreach, mosque tours, and videos on Islam.">
   <link rel="canonical" href="https://masjid-al-madinah.vercel.app/dawah/">
   <meta name="theme-color" content="#2f5d45">
+  
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Masjid Al Madinah">
   <meta property="og:title" content="Dawah &amp; outreach — Masjid Al Madinah">
@@ -91,6 +92,7 @@
       </nav>
     </div>
   </header>
+  <div class="mm-alerts" data-alerts hidden></div>
   <main id="main">
 
     <section class="mm-page-hero">
@@ -283,5 +285,6 @@
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/motion.js"></script>
+  
 </body>
 </html>

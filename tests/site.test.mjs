@@ -167,3 +167,83 @@ test('article pages keep the masjid’s text', () => {
   assert.ok(shaban.includes('Mufti Taqi Usmani'));
   assert.ok(shaban.includes('The Night of Bara’ah'));
 });
+
+
+/* ------------------------------------------------------------------ */
+/* admin panel + editable settings                                     */
+/* ------------------------------------------------------------------ */
+
+test('admin page is built and kept out of search engines', () => {
+  const file = path.join(DIST, 'admin', 'index.html');
+  assert.ok(fs.existsSync(file), 'admin page missing');
+  const html = fs.readFileSync(file, 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.match(html, /\/assets\/js\/admin\.js/);
+  const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
+  assert.ok(!sitemap.includes('/admin/'), 'admin must not be in the sitemap');
+});
+
+test('data/site.json holds valid editable settings and a scrypt admin hash', () => {
+  const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'site.json'), 'utf8'));
+  assert.equal(site.version, 1);
+  assert.ok(site.prayer.offsets.fajr >= 0 && site.prayer.offsets.fajr <= 30);
+  assert.ok(Number.isFinite(site.prayer.iqamah.fajr));
+  assert.match(site.jummah.bayan, /^\d{1,2}:\d{2}\s?(AM|PM)$/i);
+  assert.ok(Array.isArray(site.alerts));
+  assert.match(site._admin.passwordHash, /^scrypt\$[0-9a-f]{32}\$[0-9a-f]{64}$/);
+});
+
+test('security helpers: password hashing, sessions, sanitising', async () => {
+  process.env.SESSION_SECRET = 'test-secret-for-unit-tests';
+  const sec = await import('../api/_lib/security.js');
+  const val = await import('../api/_lib/validate.js');
+  const store = await import('../api/_lib/store.js');
+
+  const hash = sec.hashPassword('correct horse battery');
+  assert.ok(sec.verifyPassword('correct horse battery', hash));
+  assert.ok(!sec.verifyPassword('wrong password', hash));
+
+  const token = sec.makeSession(hash);
+  const req = { headers: { cookie: `mm_admin=${token}` } };
+  assert.ok(sec.readSession(req, hash), 'valid session should verify');
+  assert.ok(!sec.readSession(req, sec.hashPassword('another')), 'session must die when the password changes');
+  assert.ok(!sec.readSession({ headers: { cookie: 'mm_admin=abc.def' } }, hash));
+
+  const clean = val.sanitizeSite(
+    {
+      prayer: { offsets: { fajr: 99, dhuhr: 'x' }, iqamah: { fajr: 400, maghribAfter: 500 } },
+      jummah: { bayan: '<script>alert(1)</script>1:00 PM', khutbah: '1:30 PM' },
+      alerts: [
+        { id: 'x', text: '<img src=x onerror=alert(1)>Jumu‘ah 1:15 PM', level: 'evil', href: 'javascript:alert(1)', active: true },
+        { text: '', active: true },
+        { text: 'Eid prayer 8 AM', level: 'urgent', href: 'https://example.org/eid', active: true, until: '2027-01-01' },
+      ],
+    },
+    { _admin: { passwordHash: 'keepme' } }
+  );
+  assert.equal(clean.prayer.offsets.fajr, 30, 'offsets clamp to 0..30');
+  assert.equal(clean.prayer.offsets.dhuhr, 6, 'bad numbers fall back');
+  assert.equal(clean.prayer.iqamah.maghribAfter, 60);
+  assert.ok(!clean.jummah.bayan.includes('<'), 'html is stripped');
+  assert.equal(clean.alerts.length, 2, 'empty alerts dropped');
+  assert.equal(clean.alerts[0].level, 'info');
+  assert.equal(clean.alerts[0].href, '', 'javascript: links are rejected');
+  assert.equal(clean.alerts[1].href, 'https://example.org/eid');
+  assert.equal(clean.alerts[1].until, '2027-01-01');
+  assert.equal(clean._admin.passwordHash, 'keepme', 'admin hash survives a content save');
+
+  const pub = store.publicView({ ...clean, _admin: { passwordHash: 'secret' } });
+  assert.ok(!('_admin' in pub), 'public API must never expose the admin hash');
+});
+
+test('admin API is not world-readable without a session (static check)', () => {
+  const login = fs.readFileSync(path.join(ROOT, 'api', 'admin', 'login.js'), 'utf8');
+  const content = fs.readFileSync(path.join(ROOT, 'api', 'admin', 'content.js'), 'utf8');
+  assert.match(login, /rateLimit/);
+  assert.match(login, /sessionCookie/);
+  assert.match(content, /guard\(/);
+  assert.match(content, /x-mm-admin/);
+  const sec = fs.readFileSync(path.join(ROOT, 'api', '_lib', 'security.js'), 'utf8');
+  assert.match(sec, /HttpOnly/);
+  assert.match(sec, /SameSite=Strict/);
+});

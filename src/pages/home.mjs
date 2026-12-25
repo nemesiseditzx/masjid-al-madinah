@@ -44,7 +44,7 @@ const hero = () => `<section class="mm-hero mm-hero--v2" aria-labelledby="hero-t
           <a class="sl-btn sl-btn--primary sl-btn--lg" href="/prayer-times/" data-magnetic>Prayer times${icon('arrow', { size: 18 })}</a>
           <a class="sl-btn sl-btn--ghost sl-btn--lg" href="/contact/" data-magnetic>Plan your visit</a>
         </div>
-        <p class="mm-hero__note" data-hero-note>${icon('clock', { size: 16 })}<span>Jumu’ah — Bayan ${SITE.jummah.bayan} · Arabic Khutbah ${SITE.jummah.khutbah}</span></p>
+        <p class="mm-hero__note" data-hero-note>${icon('clock', { size: 16 })}<span>Jumu’ah — Bayan <span data-live="jummah.bayan">${SITE.jummah.bayan}</span> · Arabic Khutbah <span data-live="jummah.khutbah">${SITE.jummah.khutbah}</span></span></p>
       </div>
       <div class="mm-hero__media" data-hero-media>
         <span class="mm-hero__glow" aria-hidden="true"></span>
@@ -94,10 +94,10 @@ const activities = () => `<section class="sl-section" id="activities" aria-label
         lead: 'Nine regular programs and services, from the five daily prayers to interfaith events and dawah.',
         id: 'activities-title',
       })}
-      <ul class="sl-grid mm-acts">
+      <ul class="mm-acts mm-acts--plain">
         ${ACTIVITIES.map(
-          (a) => `<li class="sl-rise"><div class="mm-act mm-spot" data-tilt="4">
-            <span class="mm-act__icon">${icon(a.icon, { size: 22 })}</span>
+          (a) => `<li class="sl-rise"><div class="mm-act">
+            <span class="mm-act__icon">${icon(a.icon, { size: 20 })}</span>
             <h3 class="mm-act__title">${a.title}</h3>
             <p class="mm-act__text">${a.text}</p>
           </div></li>`
@@ -114,20 +114,16 @@ const services = () => `<section class="sl-section mm-band" id="services" aria-l
         lead: 'Marriage and funeral services, classes for children and adults, family support and the ongoing building improvement project.',
         id: 'services-title',
       })}
-      <ul class="sl-grid mm-services">
+      <ol class="mm-rows">
         ${SERVICES.map(
-          (s) => `<li class="sl-rise">
-          <article class="sl-card mm-service mm-spot" data-tilt="3">
-            <div class="sl-card__body">
-              <span class="mm-service__icon">${icon(s.icon, { size: 22 })}</span>
-              <h3 class="sl-card__title"><a href="/services/#${s.id}">${s.title}</a></h3>
-              <p class="sl-card__desc">${s.text}</p>
-              <span class="sl-card__cta" aria-hidden="true">Learn more${icon('arrow', { size: 16 })}</span>
-            </div>
-          </article>
+          (sv, i) => `<li class="mm-row sl-rise">
+          <span class="mm-row__num">${String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mm-row__title"><a href="/services/#${sv.id}">${sv.title}</a></h3>
+          <p class="mm-row__text">${sv.text}</p>
+          <span class="mm-row__arrow" aria-hidden="true">${icon('arrowUpRight', { size: 22 })}</span>
         </li>`
         ).join('\n        ')}
-      </ul>
+      </ol>
       <p class="mm-center mm-more">${btn('All services', '/services/', { variant: 'ghost', size: 'md', iconName: 'arrow' })}</p>
     </div>
   </section>`;

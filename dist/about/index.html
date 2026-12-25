@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>(function(){try{var m=localStorage.getItem('mm-mode');if(m!=='dark'&&m!=='light'){m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-mode',m);}catch(e){document.documentElement.setAttribute('data-mode','light');}})();</script>
+  <script src="/assets/js/theme.js"></script>
   <title>About the masjid — Masjid Al Madinah</title>
   <meta name="description" content="The history of Masjid Al Madinah — Upper Darby Islamic Center, founded in 1998, incorporated in 1999 at 6800 Ludlow Street and moved to 201 S 69th Street in 2014.">
   <link rel="canonical" href="https://masjid-al-madinah.vercel.app/about/">
   <meta name="theme-color" content="#2f5d45">
+  
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Masjid Al Madinah">
   <meta property="og:title" content="About the masjid — Masjid Al Madinah">
@@ -91,6 +92,7 @@
       </nav>
     </div>
   </header>
+  <div class="mm-alerts" data-alerts hidden></div>
   <main id="main">
 
     <section class="mm-page-hero">
@@ -335,5 +337,6 @@
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/motion.js"></script>
+  
 </body>
 </html>

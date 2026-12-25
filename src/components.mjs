@@ -1,5 +1,5 @@
-import { getPrayerTimes, formatTime } from '../lib/prayer-times.mjs';
-import { SITE, PAYPAL } from '../data/content.mjs';
+import { getPrayerTimes, formatTime, calcWithSettings } from '../lib/prayer-times.mjs';
+import { SITE, PAYPAL, LIVE_SETTINGS } from '../data/content.mjs';
 import { icon } from './ui.mjs';
 
 const PRAYER_KEYS = [
@@ -16,7 +16,7 @@ const PRAYER_KEYS = [
  * /assets/js/site.js keeps it current (date, hijri, countdown).
  */
 export function prayerWidget({ variant = 'home', now = new Date() } = {}) {
-  const s = getPrayerTimes(now);
+  const s = getPrayerTimes(now, undefined, calcWithSettings(LIVE_SETTINGS.prayer || {}));
   const rows = PRAYER_KEYS.map(({ key, name }) => {
     const t = s.times[key];
     return `<tr>
@@ -50,7 +50,7 @@ export function prayerWidget({ variant = 'home', now = new Date() } = {}) {
           </tbody>
         </table>
       </div>
-      <p class="mm-prayer__foot">${icon('mosque', { size: 18 })}<span>Jumu’ah — Bayan <strong>${SITE.jummah.bayan}</strong> · Arabic Khutbah <strong>${SITE.jummah.khutbah}</strong></span></p>
+      <p class="mm-prayer__foot">${icon('mosque', { size: 18 })}<span>Jumu’ah — Bayan <strong><span data-live="jummah.bayan">${SITE.jummah.bayan}</span></strong> · Arabic Khutbah <strong><span data-live="jummah.khutbah">${SITE.jummah.khutbah}</span></strong></span></p>
     </section>`;
 }
 

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25T22:51:04.912Z",
+  "prayer": {
+    "offsets": {
+      "fajr": 1,
+      "sunrise": 0,
+      "dhuhr": 6,
+      "asr": 1,
+      "maghrib": 3,
+      "isha": 1
+    },
+    "iqamah": {
+      "fajr": 390,
+      "dhuhr": 780,
+      "asr": 930,
+      "isha": 1170,
+      "maghribAfter": 3
+    }
+  },
+  "jummah": {
+    "bayan": "12:30 PM",
+    "khutbah": "1:10 PM"
+  },
+  "alerts": [
+    {
+      "id": "jummah-times",
+      "text": "Jumu’ah Bayan 12:30 PM · Arabic Khutbah 1:10 PM — everyone is welcome.",
+      "level": "info",
+      "href": "/prayer-times/",
+      "active": false,
+      "until": ""
+    }
+  ],
+  "_admin": {
+    "passwordHash": "scrypt$b53f10ec48606149286ef10af94d228e$a51d2f6bc1946760b56ad2c3d73acd68cceaa45a101308cd34b3375c2d7ecb87"
+  }
+}

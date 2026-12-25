@@ -2,6 +2,16 @@
  * Content for the Masjid Al Madinah site.
  * Every fact here comes from masjidalmadinah.org (captured 25 Dec 2026).
  */
+import fs from 'node:fs';
+
+/** Editable settings written by the admin panel (data/site.json). */
+export const LIVE_SETTINGS = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(new URL('./site.json', import.meta.url), 'utf8'));
+  } catch {
+    return {};
+  }
+})();
 
 export const SITE = {
   name: 'Masjid Al Madinah',
@@ -31,7 +41,10 @@ export const SITE = {
   mapLink: 'https://www.google.com/maps/search/?api=1&query=201+S+69th+Street+Upper+Darby+PA+19082',
   latitude: 39.9576,
   longitude: -75.2588,
-  jummah: { bayan: '12:30 PM', khutbah: '1:10 PM' },
+  jummah: {
+    bayan: LIVE_SETTINGS.jummah?.bayan || '12:30 PM',
+    khutbah: LIVE_SETTINGS.jummah?.khutbah || '1:10 PM',
+  },
   founded: 1998,
   incorporated: 1999,
   userCount: 567028,

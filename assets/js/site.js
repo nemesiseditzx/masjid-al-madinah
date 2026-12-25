@@ -5,13 +5,14 @@
  *  - mobile navigation
  *  - gallery lightbox (<dialog>)
  */
-import { getPrayerTimes, zonedNowMinutes, countdownText } from './prayer-times.js';
+import { getPrayerTimes, zonedNowMinutes, countdownText, LOCATION, calcWithSettings } from './prayer-times.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
 /* ---------------- prayer widget ---------------- */
 const widgets = $$('[data-prayer-widget]');
+let calc = null; // filled from /api/content when the admin has changed settings
 let schedule = getPrayerTimes(new Date());
 let lastRefresh = Date.now();
 
@@ -71,13 +72,13 @@ function remainingMinutes(now) {
 function tick() {
   const now = new Date();
   if (Date.now() - lastRefresh > 60000) {
-    schedule = getPrayerTimes(now);
+    schedule = getPrayerTimes(now, LOCATION, calc || undefined);
     lastRefresh = Date.now();
     paint();
   }
   let remain = remainingMinutes(now);
   if (remain < 0) {
-    schedule = getPrayerTimes(now);
+    schedule = getPrayerTimes(now, LOCATION, calc || undefined);
     lastRefresh = Date.now();
     paint();
     remain = remainingMinutes(now);
@@ -85,6 +86,8 @@ function tick() {
   const text = countdownText(remain / 60);
   for (const el of $$('[data-prayer="countdown"]')) el.textContent = text;
   updateDial(zonedNowMinutes(now));
+  const soon = remain <= 10;
+  for (const w of widgets) w.classList.toggle('is-soon', soon);
 }
 
 if (widgets.length) {
@@ -92,6 +95,83 @@ if (widgets.length) {
   tick();
   setInterval(tick, 1000);
 }
+
+/* ---------------- live settings from the admin panel ---------------- */
+function renderAlerts(alerts) {
+  const box = document.querySelector('[data-alerts]');
+  if (!box) return;
+  const today = new Date().toISOString().slice(0, 10);
+  let dismissed = {};
+  try {
+    dismissed = JSON.parse(sessionStorage.getItem('mm-alerts-off') || '{}') || {};
+  } catch {}
+  box.textContent = '';
+  const live = (Array.isArray(alerts) ? alerts : []).filter(
+    (a) => a && a.active && a.text && (!a.until || a.until >= today) && !dismissed[a.id]
+  );
+  for (const a of live) {
+    const row = document.createElement('div');
+    row.className = `mm-alert mm-alert--${a.level || 'info'}`;
+    row.setAttribute('role', a.level === 'urgent' ? 'alert' : 'status');
+    if (a.id) row.dataset.alertId = a.id;
+    const txt = document.createElement('span');
+    txt.className = 'mm-alert__text';
+    txt.textContent = a.text;
+    row.appendChild(txt);
+    if (a.href) {
+      const link = document.createElement('a');
+      link.className = 'mm-alert__link';
+      link.href = a.href;
+      link.textContent = 'More';
+      if (/^https:\/\//.test(a.href)) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
+      row.appendChild(link);
+    }
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'mm-alert__close';
+    close.setAttribute('aria-label', 'Dismiss alert');
+    close.textContent = '×';
+    close.addEventListener('click', () => {
+      if (a.id) {
+        try {
+          dismissed[a.id] = 1;
+          sessionStorage.setItem('mm-alerts-off', JSON.stringify(dismissed));
+        } catch {}
+      }
+      row.remove();
+      if (!box.children.length) box.hidden = true;
+    });
+    row.appendChild(close);
+    box.appendChild(row);
+  }
+  box.hidden = live.length === 0;
+}
+
+async function loadLive() {
+  try {
+    const res = await fetch('/api/content', { headers: { accept: 'application/json' } });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.prayer) {
+      calc = calcWithSettings(data.prayer);
+      schedule = getPrayerTimes(new Date(), LOCATION, calc);
+      lastRefresh = Date.now();
+      paint();
+    }
+    if (data && data.jummah) {
+      for (const el of $$('[data-live="jummah.bayan"]')) el.textContent = data.jummah.bayan;
+      for (const el of $$('[data-live="jummah.khutbah"]')) el.textContent = data.jummah.khutbah;
+    }
+    if (data && Array.isArray(data.alerts)) renderAlerts(data.alerts);
+  } catch {
+    /* offline or API unavailable — the baked-in defaults stay */
+  }
+}
+
+loadLive();
 
 /* ---------------- theme toggle ---------------- */
 const themeBtn = $('[data-theme-toggle]');
