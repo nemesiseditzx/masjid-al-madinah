@@ -1,0 +1,16 @@
+{
+  "name": "masjid-al-madinah",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Masjid Al Madinah — Upper Darby Islamic Center. Static website rebuilt from masjidalmadinah.org, built with a zero-dependency Node generator.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node server.mjs",
+    "preview": "node build.mjs && node server.mjs",
+    "test": "node --test tests/site.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

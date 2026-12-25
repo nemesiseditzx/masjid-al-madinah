@@ -1,0 +1,9 @@
+node_modules/
+.vercel/
+_raw/
+_tmp/
+*.log
+.DS_Store
+Thumbs.db
+
+_shots/

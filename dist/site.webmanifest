@@ -1,0 +1,17 @@
+{
+  "name": "Masjid Al Madinah — Upper Darby Islamic Center",
+  "short_name": "Masjid Al Madinah",
+  "description": "Masjid Al Madinah, Upper Darby Islamic Center — five daily prayers, Jumu’ah, education, dawah and community services at 201 S 69th Street, Upper Darby, PA 19082.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2f5d45",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
