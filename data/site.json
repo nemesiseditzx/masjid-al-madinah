@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T23:06:39.726Z",
+  "updatedAt": "2026-12-25T23:18:59.884Z",
   "prayer": {
     "offsets": {
       "fajr": 1,
@@ -25,10 +25,10 @@
   "alerts": [
     {
       "id": "jummah-times",
-      "text": "Jumu’ah today: Bayan 12:35 PM · Khutbah 1:15 PM — come early, the hall fills up.",
-      "level": "warning",
+      "text": "Jumu’ah Bayan 12:30 PM · Arabic Khutbah 1:10 PM — everyone is welcome.",
+      "level": "info",
       "href": "/prayer-times/",
-      "active": true,
+      "active": false,
       "until": ""
     }
   ],
