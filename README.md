@@ -5,7 +5,8 @@ A complete, fast, accessible website for **Masjid Al Madinah (Upper Darby Islami
 - **Live site:** https://masjid-al-madinah.vercel.app
 - **Repo:** https://github.com/nemesiseditzx/masjid-al-madinah
 - **Design:** Starloom design system (`sage-ivory` palette, emerald → gold spectrum), Inter + Amiri self-hosted.
-- **Stack:** zero-dependency Node static generator → plain HTML/CSS/JS. No frameworks, no client-side build, no trackers.
+- **Stack:** zero-dependency Node static generator → plain HTML/CSS/JS. No npm dependencies, no trackers.
+- **Motion:** GSAP 3.13 + ScrollTrigger + Lenis, self-hosted in `assets/vendor/` — preloader, word-split headline, scroll progress bar, pinned horizontal photo film, count-up stats, tilt/spotlight cards, magnetic buttons, hero parallax, cross-page View Transitions. Fully disabled under `prefers-reduced-motion`.
 
 ## Pages (17 + 404)
 
@@ -37,7 +38,8 @@ A complete, fast, accessible website for **Masjid Al Madinah (Upper Darby Islami
 - **Gallery lightbox** using native `<dialog>`.
 - **SEO** — per-page title/description, canonical, Open Graph, `Mosque` JSON-LD, sitemap.xml, robots.txt, web manifest.
 - **Accessibility** — skip link, landmarks, single `<h1>`, keyboard-operable disclosures and lightbox, visible focus rings, WCAG AA contrast, reduced-motion support. axe-core (WCAG 2.1 A/AA + best practice) reports **0 violations**.
-- **Performance** — self-hosted subset fonts, local optimised images (2.9 MB total), lazy loading, zero JS dependencies.
+- **Performance** — self-hosted subset fonts, local optimised images (2.9 MB total), lazy loading, zero npm dependencies (GSAP/ScrollTrigger/Lenis are vendored locally).
+- **Motion layer** — `assets/css/motion.css` + `assets/js/motion.js`; every animation is progressive enhancement (`html.mm-motion`), nothing is hidden if JS fails.
 
 ## Structure
 
@@ -53,7 +55,10 @@ src/components.mjs     prayer widget, PayPal amounts, quote blocks, FAQ
 src/pages/*.mjs        one module per page
 assets/css/starloom.css  Starloom base stylesheet (house style)
 assets/css/site.css    mosque design layer (.mm-* classes)
-assets/js/site.js      theme toggle, mobile nav, prayer widget, lightbox
+assets/js/site.js      theme toggle, mobile nav, prayer widget + dial, lightbox
+assets/js/motion.js    GSAP + ScrollTrigger + Lenis motion layer
+assets/css/motion.css  motion styles: hero v2, marquee, film, loader, transitions
+assets/vendor/         gsap.min.js, ScrollTrigger.min.js, lenis.min.js (local)
 assets/img|fonts       optimised images, Inter + Amiri woff2
 tests/site.test.mjs    build + content + link + prayer-math tests
 ```

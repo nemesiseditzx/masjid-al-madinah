@@ -74,9 +74,10 @@ export function btn(label, href, { variant = 'primary', size = 'md', iconName = 
 }
 
 export function sectionHead({ eyebrow = '', title, lead = '', id = '', center = true, level = 2 }) {
+  const plain = !/[<>]/.test(title);
   return `<header class="sl-section__head mm-head${center ? '' : ' mm-head--left'} sl-rise">
       ${eyebrow ? `<p class="mm-eyebrow">${eyebrow}</p>` : ''}
-      <h${level} class="${level === 2 ? 'sl-heading' : 'mm-heading-sm'}"${id ? ` id="${id}"` : ''}>${title}</h${level}>
+      <h${level} class="${level === 2 ? 'sl-heading' : 'mm-heading-sm'}"${id ? ` id="${id}"` : ''}${plain ? ' data-motion-text="words"' : ''}>${title}</h${level}>
       ${lead ? `<p class="sl-muted mm-head__lead">${lead}</p>` : ''}
     </header>`;
 }
@@ -86,7 +87,7 @@ export function pageHero({ eyebrow, title, lead = '', arabic = '', meta = '' }) 
     <div class="sl-container">
       <nav class="mm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">${eyebrow}</span></nav>
       <p class="mm-eyebrow">${eyebrow}</p>
-      <h1 class="mm-page-title">${title}</h1>
+      <h1 class="mm-page-title" data-motion-text="words">${title}</h1>
       ${arabic ? `<p class="mm-ar mm-page-ar" lang="ar" dir="rtl">${arabic}</p>` : ''}
       ${lead ? `<p class="mm-page-lead">${lead}</p>` : ''}
       ${meta ? `<p class="mm-page-meta">${meta}</p>` : ''}

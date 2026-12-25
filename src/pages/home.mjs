@@ -1,39 +1,88 @@
-import { SITE, ACTIVITIES, SERVICES, EVENTS, PLAYLISTS, QURAN_PLAYLIST_URL, GALLERY } from '../../data/content.mjs';
+import { SITE, ACTIVITIES, SERVICES, EVENTS, PLAYLISTS, QURAN_PLAYLIST_URL } from '../../data/content.mjs';
 import { icon, btn, sectionHead } from '../ui.mjs';
 import { prayerWidget, donateAmounts } from '../components.mjs';
 
-const hero = () => `<section class="mm-hero" aria-labelledby="hero-title">
-    <div class="sl-aura" aria-hidden="true"></div>
+const MARQUEE = [
+  '<span class="mm-ar" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</span>',
+  'Come to prayer · Come to success',
+  'Five daily prayers, every day',
+  'Jumu’ah — Bayan 12:30 PM · Khutbah 1:10 PM',
+  'Sunday School · After School Maktab · Adult Qur’an class',
+  '201 S 69th Street, Upper Darby, PA 19082',
+  'Est. 1998 · Incorporated 1999',
+  'Dawah · Outreach · New Muslims',
+];
+
+const FILM = [
+  { src: '/assets/img/gallery-12.jpg', alt: 'An open Quran resting on a wooden book stand over blue cloth', time: 'Before Fajr', cap: 'The Qur’an on the rehal' },
+  { src: '/assets/img/gallery-09.jpg', alt: 'White tiled ablution room with a row of faucets and benches', time: 'Fajr', cap: 'Wudu in the ablution room' },
+  { src: '/assets/img/dawah-6.jpg', alt: 'Men seated in a row inside the carpeted prayer hall', time: 'Zuhr', cap: 'Jama’ah in the prayer hall' },
+  { src: '/assets/img/gallery-11.jpg', alt: 'Community room with chairs along the wall, carpet and a wall-mounted TV', time: 'Asr', cap: 'Classes and gatherings' },
+  { src: '/assets/img/dawah-5.jpg', alt: 'A crowded community hall with people seated at tables', time: 'Maghrib', cap: 'Iftar with the community' },
+  { src: '/assets/img/gallery-08.jpg', alt: 'Row of ornate Quran volumes on a shelf', time: 'Isha', cap: 'The masjid library' },
+  { src: '/assets/img/dawah-2.jpg', alt: 'Buffet table with fruit platters and pastries at a community gathering', time: 'Community', cap: 'Hospitality at the masjid' },
+  { src: '/assets/img/school-quran.jpg', alt: 'An open Quran illuminated by a glowing lantern', time: 'Ramadan', cap: 'Nights of the Qur’an' },
+];
+
+const hero = () => `<section class="mm-hero mm-hero--v2" aria-labelledby="hero-title" data-hero>
+    <div class="mm-hero__bg" aria-hidden="true" data-hero-bg>
+      <span class="mm-blob mm-blob--1"></span>
+      <span class="mm-blob mm-blob--2"></span>
+      <span class="mm-blob mm-blob--3"></span>
+      <span class="mm-hero__pattern"></span>
+    </div>
     <div class="sl-container mm-hero__grid">
-      <div class="mm-hero__copy">
-        <p class="mm-hero__salam"><span class="mm-ar" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</span><span class="mm-hero__salam-en">Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh</span></p>
-        <p class="mm-eyebrow">Upper Darby, PA · Since 1998</p>
+      <div class="mm-hero__copy" data-hero-copy>
+        <p class="mm-hero__chip" data-hero-chip><span class="mm-pulse" aria-hidden="true"></span> Upper Darby, Pennsylvania</p>
+        <p class="mm-hero__salam" data-hero-salam><span class="mm-ar" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</span><span class="mm-hero__salam-en">Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh</span></p>
         <h1 class="sl-display mm-hero__title" id="hero-title">
-          <span class="sl-line">Masjid Al Madinah</span>
-          <span class="sl-spectrum mm-hero__second">Upper Darby Islamic Center</span>
+          <span class="sl-line mm-hero__line" data-hero-line><span class="mm-line-in">Masjid Al Madinah</span></span>
+          <span class="sl-spectrum mm-hero__second" data-hero-second>Upper Darby Islamic Center</span>
         </h1>
-        <p class="sl-lead mm-hero__lead">A cooperative effort of the Muslim community in Upper Darby — five daily prayers, Jumu’ah, classes and outreach at ${SITE.address.street}, just west of Philadelphia.</p>
-        <div class="mm-hero__cta">
-          <a class="sl-btn sl-btn--primary sl-btn--lg" href="/prayer-times/">Prayer times${icon('arrow', { size: 18 })}</a>
-          <a class="sl-btn sl-btn--ghost sl-btn--lg" href="/contact/">Plan your visit</a>
+        <p class="sl-lead mm-hero__lead" data-hero-lead>A cooperative effort of the Muslim community in Upper Darby — five daily prayers, Jumu’ah, classes and outreach at ${SITE.address.street}, just west of Philadelphia.</p>
+        <div class="mm-hero__cta" data-hero-cta>
+          <a class="sl-btn sl-btn--primary sl-btn--lg" href="/prayer-times/" data-magnetic>Prayer times${icon('arrow', { size: 18 })}</a>
+          <a class="sl-btn sl-btn--ghost sl-btn--lg" href="/contact/" data-magnetic>Plan your visit</a>
         </div>
-        <p class="mm-hero__note">${icon('clock', { size: 16 })}<span>Jumu’ah — Bayan ${SITE.jummah.bayan} · Arabic Khutbah ${SITE.jummah.khutbah}</span></p>
+        <p class="mm-hero__note" data-hero-note>${icon('clock', { size: 16 })}<span>Jumu’ah — Bayan ${SITE.jummah.bayan} · Arabic Khutbah ${SITE.jummah.khutbah}</span></p>
       </div>
-      <div class="mm-hero__media">
-        <figure class="mm-arch">
+      <div class="mm-hero__media" data-hero-media>
+        <span class="mm-hero__glow" aria-hidden="true"></span>
+        <span class="mm-hero__ring" aria-hidden="true" data-hero-ring></span>
+        <figure class="mm-arch mm-arch--main" data-hero-arch>
           <img src="/assets/img/gallery-12.jpg" alt="An open Quran resting on a wooden book stand over blue cloth inside the masjid" width="820" height="548" fetchpriority="high">
         </figure>
-        <figure class="mm-arch mm-arch--small">
-          <img src="/assets/img/gallery-08.jpg" alt="A row of ornate Quran volumes on a shelf" width="820" height="548" loading="lazy">
-        </figure>
-        <div class="mm-stamp" aria-hidden="true"><span>Est.</span><strong>1998</strong><span>inc. 1999</span></div>
+        <div class="mm-stamp" data-hero-float aria-hidden="true"><span>Est.</span><strong>1998</strong><span>Upper Darby</span></div>
+        <div class="mm-dial mm-dial--hero" data-hero-float data-prayer-widget>
+          <svg class="mm-dial__svg" viewBox="0 0 120 120" aria-hidden="true"><circle class="mm-dial__bg" cx="60" cy="60" r="52"/><circle class="mm-dial__fg" cx="60" cy="60" r="52" data-dial-ring/></svg>
+          <div class="mm-dial__body">
+            <span class="mm-dial__label">Next iqamah</span>
+            <span class="mm-dial__name"><span data-prayer="next-name">—</span> · <span data-prayer="next-at">—</span></span>
+            <span class="mm-dial__count">in <span data-prayer="countdown">—</span></span>
+          </div>
+        </div>
       </div>
+    </div>
+    <a class="mm-scroll-cue" href="#prayer" data-scroll-cue><span class="mm-scroll-cue__line" aria-hidden="true"></span><span>Scroll</span></a>
+  </section>`;
+
+const marquee = () => {
+  const row = MARQUEE.map((m) => `<span class="mm-marquee__item">${m}<span class="mm-marquee__dot" aria-hidden="true">✦</span></span>`).join('');
+  return `<div class="mm-marquee" aria-hidden="true"><div class="mm-marquee__track">${row}${row}</div></div>`;
+};
+
+const prayerSection = () => `<section class="mm-prayer-section" id="prayer" aria-label="Prayer times">
+    <div class="sl-container">
+      ${prayerWidget({ variant: 'home' })}
     </div>
   </section>`;
 
-const prayerSection = () => `<section class="mm-prayer-section" aria-label="Prayer times">
-    <div class="sl-container">
-      ${prayerWidget({ variant: 'home' })}
+const stats = () => `<section class="mm-stats-band" aria-label="The masjid in numbers">
+    <div class="sl-container mm-stats-band__grid">
+      <div class="mm-statv" data-reveal><strong data-count="1998" data-count-from="1900" data-count-format="plain">1998</strong><span>Founded in Delaware County</span></div>
+      <div class="mm-statv" data-reveal data-reveal-delay="0.06"><strong data-count="15000" data-count-from="0">15,000</strong><span>Square feet at 201 S 69th Street</span></div>
+      <div class="mm-statv" data-reveal data-reveal-delay="0.12"><strong data-count="5" data-count-from="0">5</strong><span>Daily prayers, every day</span></div>
+      <div class="mm-statv" data-reveal data-reveal-delay="0.18"><strong data-count="9" data-count-from="0">9</strong><span>Programs &amp; services</span></div>
     </div>
   </section>`;
 
@@ -47,7 +96,7 @@ const activities = () => `<section class="sl-section" id="activities" aria-label
       })}
       <ul class="sl-grid mm-acts">
         ${ACTIVITIES.map(
-          (a) => `<li class="sl-rise"><div class="mm-act">
+          (a) => `<li class="sl-rise"><div class="mm-act mm-spot" data-tilt="4">
             <span class="mm-act__icon">${icon(a.icon, { size: 22 })}</span>
             <h3 class="mm-act__title">${a.title}</h3>
             <p class="mm-act__text">${a.text}</p>
@@ -68,7 +117,7 @@ const services = () => `<section class="sl-section mm-band" id="services" aria-l
       <ul class="sl-grid mm-services">
         ${SERVICES.map(
           (s) => `<li class="sl-rise">
-          <article class="sl-card mm-service">
+          <article class="sl-card mm-service mm-spot" data-tilt="3">
             <div class="sl-card__body">
               <span class="mm-service__icon">${icon(s.icon, { size: 22 })}</span>
               <h3 class="sl-card__title"><a href="/services/#${s.id}">${s.title}</a></h3>
@@ -83,11 +132,32 @@ const services = () => `<section class="sl-section mm-band" id="services" aria-l
     </div>
   </section>`;
 
+const film = () => `<section class="mm-film" data-hscroll aria-labelledby="film-title">
+    <div class="mm-film__pin">
+      <div class="sl-container mm-film__head">
+        <p class="mm-eyebrow">Photo film</p>
+        <h2 class="sl-heading" id="film-title" data-motion-text="words">A day at the masjid</h2>
+        <p class="sl-muted">From Fajr to Isha — scroll sideways through the day. Tap any frame to open it larger.</p>
+      </div>
+      <div class="mm-film__track" data-hscroll-track>
+        ${FILM.map(
+          (f, i) => `<figure class="mm-film__frame">
+          <button class="mm-shot" type="button" data-lightbox-src="${f.src}" data-lightbox-alt="${f.alt}" aria-label="View larger: ${f.alt}">
+            <img src="${f.src}" alt="${f.alt}" loading="lazy" decoding="async">
+            <span class="mm-shot__zoom">${icon('plus', { size: 18 })}</span>
+          </button>
+          <figcaption><span>${String(i + 1).padStart(2, '0')} · ${f.time}</span><span>${f.cap}</span></figcaption>
+        </figure>`
+        ).join('\n        ')}
+      </div>
+    </div>
+  </section>`;
+
 const give = () => `<section class="mm-give" aria-labelledby="give-title">
     <div class="sl-container mm-give__inner">
       <div class="mm-give__copy sl-rise">
         <p class="mm-eyebrow">Sadaqah &amp; zakat</p>
-        <h2 class="sl-heading" id="give-title">Put your wealth to good use</h2>
+        <h2 class="sl-heading" id="give-title" data-motion-text="words">Put your wealth to good use</h2>
         <blockquote class="mm-give__quote">
           <p>“The example of those who spend their wealth in the way of Allah is like a seed of grain which grows seven spikes; in each spike is a hundred grains. And Allah multiplies His reward for whom He wills.”</p>
           <cite>Quran 2:261</cite>
@@ -106,7 +176,7 @@ const events = () => `<section class="sl-section" id="events" aria-labelledby="e
       <div class="mm-split-head">
         <div>
           <p class="mm-eyebrow">Events</p>
-          <h2 class="sl-heading" id="events-title">Gatherings at the masjid</h2>
+          <h2 class="sl-heading" id="events-title" data-motion-text="words">Gatherings at the masjid</h2>
           <p class="sl-muted">Recent gatherings — lectures, qirat nights, iftars and community evenings at the masjid.</p>
         </div>
         ${btn('All events', '/events/', { variant: 'ghost', size: 'sm', iconName: 'arrow' })}
@@ -135,7 +205,7 @@ const quran = () => `<section class="sl-section mm-band" id="quran" aria-labelle
       })}
       <ul class="mm-playlists">
         ${PLAYLISTS.map(
-          (p) => `<li class="sl-rise"><a class="mm-playlist" href="${QURAN_PLAYLIST_URL(p.id)}" target="_blank" rel="noopener">
+          (p) => `<li class="sl-rise"><a class="mm-playlist" href="${QURAN_PLAYLIST_URL(p.id)}" target="_blank" rel="noopener" data-magnetic="0.08">
           <span class="mm-playlist__icon">${icon('play', { size: 18 })}</span>
           <span class="mm-playlist__text"><span class="mm-playlist__lang">${p.lang}</span><span class="mm-playlist__label">${p.label}</span></span>
           ${icon('arrowUpRight', { size: 18 })}
@@ -145,31 +215,11 @@ const quran = () => `<section class="sl-section mm-band" id="quran" aria-labelle
     </div>
   </section>`;
 
-const gallery = () => `<section class="sl-section" id="gallery" aria-labelledby="gallery-title">
-    <div class="sl-container">
-      <div class="mm-split-head">
-        <div>
-          <p class="mm-eyebrow">Photo gallery</p>
-          <h2 class="sl-heading" id="gallery-title">Inside the masjid</h2>
-          <p class="sl-muted">The prayer hall, the library, the wudu area and community rooms.</p>
-        </div>
-      </div>
-      <ul class="mm-gallery">
-        ${GALLERY.map(
-          (g, i) => `<li class="sl-rise"><button class="mm-shot" type="button" data-lightbox-src="${g.src}" data-lightbox-alt="${g.alt}" aria-label="View larger: ${g.alt}">
-          <img src="${g.src}" alt="${g.alt}" loading="lazy" decoding="async">
-          <span class="mm-shot__zoom">${icon('plus', { size: 18 })}</span>
-        </button></li>`
-        ).join('\n        ')}
-      </ul>
-    </div>
-  </section>`;
-
 const visit = () => `<section class="sl-section mm-visit" id="visit" aria-labelledby="visit-title">
     <div class="sl-container mm-visit__grid">
       <div class="mm-visit__copy sl-rise">
         <p class="mm-eyebrow">Visit the masjid</p>
-        <h2 class="sl-heading" id="visit-title">201 S 69th Street, Upper Darby</h2>
+        <h2 class="sl-heading" id="visit-title" data-motion-text="words">201 S 69th Street, Upper Darby</h2>
         <p class="sl-muted">Just west of Philadelphia, in Delaware County. The masjid is open every day for the five daily prayers and Jumu’ah.</p>
         <ul class="mm-infolist">
           <li class="mm-inforow">${icon('pin', { size: 20 })}<div><span class="mm-inforow__label">Address</span><span class="mm-inforow__value">${SITE.address.full}</span></div></li>
@@ -178,8 +228,8 @@ const visit = () => `<section class="sl-section mm-visit" id="visit" aria-labell
           <li class="mm-inforow">${icon('chat', { size: 20 })}<div><span class="mm-inforow__label">WhatsApp</span><span class="mm-inforow__value"><a href="${SITE.whatsapp}" target="_blank" rel="noopener">Join the community group</a></span></div></li>
         </ul>
         <div class="mm-hero__cta">
-          <a class="sl-btn sl-btn--primary sl-btn--md" href="${SITE.mapLink}" target="_blank" rel="noopener">Get directions${icon('arrowUpRight', { size: 17 })}</a>
-          <a class="sl-btn sl-btn--ghost sl-btn--md" href="/contact/">Contact page</a>
+          <a class="sl-btn sl-btn--primary sl-btn--md" href="${SITE.mapLink}" target="_blank" rel="noopener" data-magnetic>Get directions${icon('arrowUpRight', { size: 17 })}</a>
+          <a class="sl-btn sl-btn--ghost sl-btn--md" href="/contact/" data-magnetic>Contact page</a>
         </div>
       </div>
       <div class="mm-visit__map sl-rise">
@@ -195,6 +245,6 @@ export default function home() {
     description: SITE.description,
     isHome: true,
     ogImage: '/assets/img/gallery-08.jpg',
-    body: [hero(), prayerSection(), activities(), services(), give(), events(), quran(), gallery(), visit()].join('\n'),
+    body: [hero(), marquee(), prayerSection(), stats(), activities(), services(), film(), give(), events(), quran(), visit()].join('\n'),
   };
 }

@@ -31,6 +31,7 @@ function head({ title, description, route, siteUrl, ogImage, jsonLd, isHome }) {
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/starloom.css">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/motion.css">
   ${ld}
 </head>`;
 }
@@ -124,6 +125,15 @@ export function renderLayout({ route, title, description, body, jsonLd = [], sit
   return `${head({ title, description, route, siteUrl, ogImage, jsonLd, isHome })}
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
   <a class="sl-sr-only sl-skip" href="#main">Skip to content</a>
+  <div class="mm-progress" data-progress aria-hidden="true"></div>
+  <div class="mm-loader" data-loader aria-hidden="true">
+    <div class="mm-loader__inner">
+      <span class="mm-loader__mark">${logoMark(56)}</span>
+      <span class="mm-loader__name">${SITE.name}</span>
+      <span class="mm-loader__ar" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+      <span class="mm-loader__bar"><span data-loader-bar></span></span>
+    </div>
+  </div>
   ${header(route)}
   <main id="main">
 ${body}
@@ -136,7 +146,11 @@ ${body}
       <figcaption data-lightbox-cap></figcaption>
     </figure>
   </dialog>
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
   <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/motion.js"></script>
 </body>
 </html>
 `;

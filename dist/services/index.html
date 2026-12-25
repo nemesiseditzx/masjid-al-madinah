@@ -21,10 +21,28 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/starloom.css">
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/motion.css">
   
 </head>
 <body>
   <a class="sl-sr-only sl-skip" href="#main">Skip to content</a>
+  <div class="mm-progress" data-progress aria-hidden="true"></div>
+  <div class="mm-loader" data-loader aria-hidden="true">
+    <div class="mm-loader__inner">
+      <span class="mm-loader__mark"><svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="16" fill="var(--sl-primary)"/>
+    <circle cx="32" cy="9" r="3" fill="var(--sl-on-primary)"/>
+    <path d="M32 13c5.2 5.6 9.5 10.2 9.5 17.6V42h-19V30.6C22.5 23.2 26.8 18.6 32 13Z" fill="var(--sl-on-primary)"/>
+    <path d="M28 42v-5a4 4 0 0 1 8 0v5Z" fill="var(--sl-primary)"/>
+    <rect x="13" y="42" width="38" height="5" rx="2.5" fill="var(--sl-on-primary)"/>
+    <rect x="45.5" y="20" width="3.6" height="22" rx="1.8" fill="var(--sl-on-primary)"/>
+    <circle cx="47.3" cy="17.6" r="2.4" fill="var(--sl-on-primary)"/>
+  </svg></span>
+      <span class="mm-loader__name">Masjid Al Madinah</span>
+      <span class="mm-loader__ar" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+      <span class="mm-loader__bar"><span data-loader-bar></span></span>
+    </div>
+  </div>
   <header class="sl-header" data-header>
     <div class="sl-container sl-header__inner">
       <a class="mm-brand" href="/" aria-label="Masjid Al Madinah — home">
@@ -79,7 +97,7 @@
     <div class="sl-container">
       <nav class="mm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
       <p class="mm-eyebrow">Services</p>
-      <h1 class="mm-page-title">Services at Masjid Al Madinah</h1>
+      <h1 class="mm-page-title" data-motion-text="words">Services at Masjid Al Madinah</h1>
       <p class="mm-ar mm-page-ar" lang="ar" dir="rtl">وَالَّذِينَ يُمَسِّكُونَ بِالْكِتَابِ وَأَقَامُوا الصَّلَاةَ</p>
       <p class="mm-page-lead">Prayer, education, marriage, family support, funeral services and the ongoing building improvement project — all under one roof at 201 S 69th Street.</p>
       
@@ -198,7 +216,7 @@
       <div class="sl-container">
         <header class="sl-section__head mm-head sl-rise">
       <p class="mm-eyebrow">Also at the masjid</p>
-      <h2 class="sl-heading" id="more-title">More ways the masjid serves the community</h2>
+      <h2 class="sl-heading" id="more-title" data-motion-text="words">More ways the masjid serves the community</h2>
       <p class="sl-muted mm-head__lead">Classes and programs for children and adults, dawah and outreach, and help for new Muslims.</p>
     </header>
         <ul class="sl-grid mm-threeup">
@@ -277,6 +295,10 @@
       <figcaption data-lightbox-cap></figcaption>
     </figure>
   </dialog>
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
   <script type="module" src="/assets/js/site.js"></script>
+  <script type="module" src="/assets/js/motion.js"></script>
 </body>
 </html>

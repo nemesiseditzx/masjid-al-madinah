@@ -34,6 +34,32 @@ function paint() {
       if (iqamah) iqamah.textContent = t.iqamah || '—';
     }
   }
+  updateDial(schedule.nowMin);
+}
+
+/* circular progress ring around the hero “next iqamah” card */
+function updateDial(nowMin) {
+  const ring = document.querySelector('[data-dial-ring]');
+  if (!ring) return;
+  const C = ring.getTotalLength ? ring.getTotalLength() : 326.73;
+  if (ring.dataset.mmReady !== '1') {
+    ring.style.strokeDasharray = String(C);
+    ring.dataset.mmReady = '1';
+  }
+  const order = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  const next = schedule.next;
+  const target = next.atMin + (next.tomorrow ? 1440 : 0);
+  let prev;
+  if (next.key === 'fajr') {
+    prev = (schedule.times.isha.iqamahMin != null ? schedule.times.isha.iqamahMin : 1170) - 1440;
+  } else {
+    const i = order.indexOf(next.key);
+    prev = schedule.times[order[Math.max(0, i - 1)]].iqamahMin;
+  }
+  const total = Math.max(1, target - prev);
+  const remain = Math.max(0, target - nowMin);
+  const frac = Math.min(1, Math.max(0, remain / total));
+  ring.style.strokeDashoffset = String(C * frac);
 }
 
 function remainingMinutes(now) {
@@ -58,6 +84,7 @@ function tick() {
   }
   const text = countdownText(remain / 60);
   for (const el of $$('[data-prayer="countdown"]')) el.textContent = text;
+  updateDial(zonedNowMinutes(now));
 }
 
 if (widgets.length) {
