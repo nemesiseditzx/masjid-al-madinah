@@ -1,4 +1,4 @@
-import { fetchRaw, publicView } from './_lib/store.js';
+import { fetchFresh, publicView } from './_lib/store.js';
 
 /** Public, sanitised copy of the editable settings (no admin hash). */
 export default async function handler(req, res) {
@@ -10,10 +10,11 @@ export default async function handler(req, res) {
     return;
   }
   try {
-    const site = await fetchRaw();
+    const site = await fetchFresh();
     res.statusCode = 200;
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=120');
+    const fresh = req.query && (req.query.fresh === '1' || req.query.fresh === 'true');
+    res.setHeader('Cache-Control', fresh ? 'no-store' : 'public, s-maxage=30, stale-while-revalidate=120');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.end(JSON.stringify(publicView(site)));
   } catch {

@@ -212,13 +212,7 @@ contentForm?.addEventListener('submit', async (e) => {
   const res = await api('/api/admin/content', { method: 'POST', body: collect() });
   if (res.ok) {
     fill(res.data.settings);
-    say(
-      saveStatus,
-      res.data.rebuild
-        ? 'Saved. Live on the site now, and the page rebuild has started (~1 min).'
-        : 'Saved. Live on the site now (the next visitor load picks it up).',
-      'ok'
-    );
+    say(saveStatus, 'Saved. The site shows it within about a minute (GitHub + CDN refresh).', 'ok');
   } else if (res.status === 401) {
     say(saveStatus, 'Session expired — sign in again.', 'err');
     showLogin();

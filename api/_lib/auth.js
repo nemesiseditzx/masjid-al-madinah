@@ -1,5 +1,5 @@
 import { readSession, json, clientIp, rateLimit, sameOrigin } from './security.js';
-import { fetchRaw } from './store.js';
+import { fetchFresh } from './store.js';
 
 /** Returns { authorized, site, passwordHash } — also applies a soft rate limit. */
 export async function guard(req, res, { limit = 120 } = {}) {
@@ -14,7 +14,7 @@ export async function guard(req, res, { limit = 120 } = {}) {
   }
   let site;
   try {
-    site = await fetchRaw();
+    site = await fetchFresh();
   } catch {
     json(res, 502, { error: 'storage_unavailable' });
     return { authorized: false };

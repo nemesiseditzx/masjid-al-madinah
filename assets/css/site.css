@@ -656,8 +656,8 @@ html[data-mode="dark"] .mm-theme__moon { display: none; }
   --sl-bg-accent: #112519;
   --sl-surface: #0f1913;
   --sl-ink: #edf3ec;
-  --sl-ink-2: #a6b7ab;
-  --sl-ink-3: #83958a;
+  --sl-ink-2: #b4c5b9;
+  --sl-ink-3: #92a498;
   --sl-line: #223328;
   --sl-primary: #86c79e;
   --sl-primary-hover: #a3d7b4;
@@ -705,8 +705,8 @@ html[data-mode="dark"] .mm-theme__moon { display: none; }
 .mm-row__tag { display: inline-block; margin-right: 8px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sl-primary); }
 .mm-row__note { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--sl-ink-2); margin: 0; }
 .mm-row__note svg { color: var(--sl-primary); flex: 0 0 auto; }
-.mm-row__arrow { justify-self: start; color: var(--sl-ink-3); transition: transform .35s var(--sl-ease), color .35s var(--sl-ease); }
-@media (min-width: 900px) { .mm-row__arrow { justify-self: end; } }
+.mm-row__arrow { justify-self: start; color: var(--sl-ink-2); transition: transform .35s var(--sl-ease), color .35s var(--sl-ease); }
+@media (min-width: 900px) { .mm-row__arrow { justify-self: end; align-self: center; } }
 .mm-row:hover .mm-row__arrow { color: var(--sl-primary); transform: translate(4px, -4px); }
 .mm-row:target { scroll-margin-top: calc(var(--sl-header-h) + 24px); }
 .mm-rows--page { margin-top: 0; }
@@ -750,8 +750,10 @@ html[data-mode="dark"] .mm-theme__moon { display: none; }
   font-size: 20px; line-height: 1; width: 32px; height: 32px; border-radius: 999px; flex: 0 0 auto;
 }
 .mm-alert__close:hover { opacity: 1; background: color-mix(in srgb, var(--sl-ink) 8%, transparent); }
-.mm-alert--warning { background: color-mix(in srgb, #d99a1f 24%, var(--sl-bg)); }
-.mm-alert--urgent { background: var(--sl-primary); color: var(--sl-on-primary); }
+.mm-alert--info { border-left: 4px solid color-mix(in srgb, var(--sl-primary) 55%, transparent); }
+.mm-alert--warning { background: color-mix(in srgb, #e0a52a 15%, var(--sl-bg)); border-left: 4px solid #d39a1f; }
+.mm-alert--urgent { background: var(--sl-primary); color: var(--sl-on-primary); border-left: 4px solid var(--sl-on-primary); }
+.mm-alert { padding: 10px 20px 10px 16px; }
 
 /* soon-to-be-iqamah pulse on the prayer widgets */
 @keyframes mm-soon { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--sl-primary) 0%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--sl-primary) 16%, transparent); } }
@@ -789,7 +791,8 @@ html[data-mode="dark"] .mm-theme__moon { display: none; }
   grid-template-columns: 1fr;
 }
 @media (min-width: 760px) {
-  .mm-admin__alert { grid-template-columns: minmax(0, 2fr) 130px minmax(0, 1fr) 150px 80px auto; align-items: center; }
+  .mm-admin__alert { grid-template-columns: 130px minmax(0, 1fr) 150px 86px auto; align-items: center; }
+  .mm-admin__alert .al-text { grid-column: 1 / -1; }
 }
 .mm-admin__switch { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; white-space: nowrap; }
 .mm-admin__switch input { width: 18px; height: 18px; accent-color: var(--sl-primary); }

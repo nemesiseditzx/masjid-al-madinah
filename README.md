@@ -86,3 +86,27 @@ npx vercel deploy --prod --yes
 - Prayer time calculation matches the masjid’s published table; the “how it is calculated” section on `/prayer-times/` explains the method openly.
 - Some links point to documents that stay on the masjid’s original site (secured documents, PDFs, the Google Drive folder) — the original files are linked rather than copied where they are dynamic.
 - Site design & build: **Badhon EditzX**.
+
+
+## Editing the site without a developer — `/admin/`
+
+Sign in at **https://masjid-al-madinah.vercel.app/admin/** (password set on first delivery; change it from the panel).
+
+- **Alerts & announcements** — banner under the header on every page (`info` / `important` / `urgent`, optional link + end date, Show switch)
+- **Prayer calculation** — ihtiyat minutes added to Fajr / Sunrise / Zuhr / Asr / Maghrib / Isha
+- **Iqamah times** — Fajr, Zuhr, Asr, Isha + “Maghrib — minutes after adhan”
+- **Jumu’ah** — Bayan and Arabic Khutbah times
+
+How it works: the panel saves through `POST /api/admin/content`, which validates the input,
+commits `data/site.json` to the GitHub repo with a fine-grained token stored only in Vercel env vars,
+and the public `GET /api/content` endpoint serves the sanitised copy (the admin hash never leaves the server).
+`assets/js/site.js` applies it on every page load: prayer calculations, iqamah times, Jumu’ah text and alert banners.
+A rebuild is optional — `node build.mjs` also bakes `data/site.json` in so the static HTML matches.
+
+Security: scrypt password hash (stored in `data/site.json › _admin`, stripped from every API response),
+HMAC-signed HttpOnly + Secure + SameSite=Strict session cookie (8 h), login rate limit (6 tries / 10 min),
+custom-header CSRF guard + same-origin check, strict input validation + length limits, no HTML in user text,
+CSP and security headers in `vercel.json`, `noindex` on `/admin`.
+
+Env vars (Vercel → Project → Settings → Environment Variables): `GITHUB_TOKEN` (contents:write on the repo),
+`SESSION_SECRET` (64-char random), optional `GITHUB_REPO` / `GITHUB_BRANCH` / `VERCEL_DEPLOY_HOOK`.

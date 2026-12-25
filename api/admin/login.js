@@ -1,5 +1,5 @@
 import { json, verifyPassword, makeSession, sessionCookie, clientIp, rateLimit, sameOrigin, readBody } from '../_lib/security.js';
-import { fetchRaw } from '../_lib/store.js';
+import { fetchFresh } from '../_lib/store.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return json(res, 405, { error: 'method_not_allowed' });
@@ -15,7 +15,7 @@ export default async function handler(req, res) {
   if (!password) return json(res, 400, { error: 'password_required' });
 
   try {
-    const site = await fetchRaw();
+    const site = await fetchFresh();
     const hash = site?._admin?.passwordHash;
     if (!hash || !verifyPassword(password, hash)) {
       // small constant delay to slow down guessing

@@ -26,8 +26,24 @@ export async function fetchRaw() {
   return res.json();
 }
 
+/** Always-fresh read (GitHub Contents API when a token is available). */
+export async function fetchFresh() {
+  if (process.env.GITHUB_TOKEN) {
+    try {
+      const { json } = await fetchWithSha();
+      return json;
+    } catch {
+      /* fall through to raw */
+    }
+  }
+  return fetchRaw();
+}
+
 export async function fetchWithSha() {
-  const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${PATH}?ref=${BRANCH}`, { headers: ghHeaders() });
+  const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${PATH}?ref=${BRANCH}&t=${Date.now()}`, {
+    headers: { ...ghHeaders(), 'cache-control': 'no-cache' },
+    cache: 'no-store',
+  });
   if (!res.ok) throw new Error(`contents ${res.status}`);
   const data = await res.json();
   return { sha: data.sha, json: JSON.parse(Buffer.from(data.content, 'base64').toString('utf8')) };
