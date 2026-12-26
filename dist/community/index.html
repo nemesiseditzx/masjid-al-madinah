@@ -69,6 +69,10 @@
         <a href="/events/">Events</a>
       </nav>
       <div class="mm-header__actions">
+        <a class="mm-livebar" href="/prayer-times/" data-prayer-widget data-livebar aria-label="Next iqamah time">
+          <span class="mm-livebar__dot" aria-hidden="true"></span>
+          <span class="mm-livebar__txt"><span class="mm-livebar__k">Next</span> <strong data-prayer="next-name">—</strong> <span data-prayer="next-at">—</span></span>
+        </a>
         <button class="sl-icon-btn mm-theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
           <span class="mm-theme__sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
           <span class="mm-theme__moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
@@ -92,13 +96,18 @@
       </nav>
     </div>
   </header>
+  <a class="mm-dock" href="/prayer-times/" data-prayer-widget data-live-dock aria-label="Next iqamah time">
+    <span class="mm-dock__dot" aria-hidden="true"></span>
+    <span class="mm-dock__name"><strong data-prayer="next-name">—</strong> · <span data-prayer="next-at">—</span></span>
+    <span class="mm-dock__time">in <span data-prayer="countdown">—</span></span>
+    <span class="mm-dock__go" aria-hidden="true">→</span>
+  </a>
   <div class="mm-alerts" data-alerts hidden></div>
   <main id="main">
 
     <section class="mm-page-hero">
     <div class="sl-container">
       <nav class="mm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Community</span></nav>
-      <p class="mm-eyebrow">Community</p>
       <h1 class="mm-page-title" data-motion-text="words">Youth, embassy visits and voter registration</h1>
       
       <p class="mm-page-lead">Local information for families in Upper Darby — the youth program, Bangladesh embassy forms before you travel, voter registration links and the community archive.</p>
@@ -219,6 +228,7 @@
   </main>
   <footer class="sl-footer mm-footer">
     <div class="sl-container">
+      <p class="mm-footer__mark" aria-hidden="true">Masjid Al Madinah</p>
       <div class="mm-footer__top">
         <div class="mm-footer__intro">
           <p class="mm-eyebrow">Visit us</p>

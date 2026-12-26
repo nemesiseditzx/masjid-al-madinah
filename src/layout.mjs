@@ -37,7 +37,23 @@ function head({ title, description, route, siteUrl, ogImage, jsonLd, isHome, noi
 </head>`;
 }
 
-function header(route) {
+function livePill() {
+  return `<a class="mm-livebar" href="/prayer-times/" data-prayer-widget data-livebar aria-label="Next iqamah time">
+          <span class="mm-livebar__dot" aria-hidden="true"></span>
+          <span class="mm-livebar__txt"><span class="mm-livebar__k">Next</span> <strong data-prayer="next-name">—</strong> <span data-prayer="next-at">—</span></span>
+        </a>`;
+}
+
+function liveDock() {
+  return `<a class="mm-dock" href="/prayer-times/" data-prayer-widget data-live-dock aria-label="Next iqamah time">
+    <span class="mm-dock__dot" aria-hidden="true"></span>
+    <span class="mm-dock__name"><strong data-prayer="next-name">—</strong> · <span data-prayer="next-at">—</span></span>
+    <span class="mm-dock__time">in <span data-prayer="countdown">—</span></span>
+    <span class="mm-dock__go" aria-hidden="true">→</span>
+  </a>`;
+}
+
+function header(route, live = true) {
   const links = NAV.map((n) => {
     const current = route === n.href || route.startsWith(n.href);
     return `<a href="${n.href}"${current ? ' aria-current="page"' : ''}>${n.label}</a>`;
@@ -60,6 +76,7 @@ function header(route) {
         ${links}
       </nav>
       <div class="mm-header__actions">
+        ${live ? livePill() : ''}
         <button class="sl-icon-btn mm-theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
           <span class="mm-theme__sun">${icon('sun', { size: 18 })}</span>
           <span class="mm-theme__moon">${icon('moon', { size: 18 })}</span>
@@ -96,6 +113,7 @@ function footer() {
 
   return `<footer class="sl-footer mm-footer">
     <div class="sl-container">
+      <p class="mm-footer__mark" aria-hidden="true">Masjid Al Madinah</p>
       <div class="mm-footer__top">
         <div class="mm-footer__intro">
           <p class="mm-eyebrow">Visit us</p>
@@ -122,7 +140,7 @@ function footer() {
   </footer>`;
 }
 
-export function renderLayout({ route, title, description, body, jsonLd = [], siteUrl, ogImage, isHome = false, bodyClass = '', noindex = false, scripts = [] }) {
+export function renderLayout({ route, title, description, body, jsonLd = [], siteUrl, ogImage, isHome = false, bodyClass = '', noindex = false, scripts = [], live = true }) {
   const extraScripts = scripts.map((src) => `<script type="module" src="${src}"></script>`).join('\n  ');
   return `${head({ title, description, route, siteUrl, ogImage, jsonLd, isHome, noindex })}
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
@@ -136,7 +154,8 @@ export function renderLayout({ route, title, description, body, jsonLd = [], sit
       <span class="mm-loader__bar"><span data-loader-bar></span></span>
     </div>
   </div>
-  ${header(route)}
+  ${header(route, live)}
+  ${live ? liveDock() : ''}
   <div class="mm-alerts" data-alerts hidden></div>
   <main id="main">
 ${body}

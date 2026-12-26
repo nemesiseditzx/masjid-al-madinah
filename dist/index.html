@@ -69,6 +69,10 @@
         <a href="/events/">Events</a>
       </nav>
       <div class="mm-header__actions">
+        <a class="mm-livebar" href="/prayer-times/" data-prayer-widget data-livebar aria-label="Next iqamah time">
+          <span class="mm-livebar__dot" aria-hidden="true"></span>
+          <span class="mm-livebar__txt"><span class="mm-livebar__k">Next</span> <strong data-prayer="next-name">—</strong> <span data-prayer="next-at">—</span></span>
+        </a>
         <button class="sl-icon-btn mm-theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
           <span class="mm-theme__sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
           <span class="mm-theme__moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
@@ -92,109 +96,83 @@
       </nav>
     </div>
   </header>
+  <a class="mm-dock" href="/prayer-times/" data-prayer-widget data-live-dock aria-label="Next iqamah time">
+    <span class="mm-dock__dot" aria-hidden="true"></span>
+    <span class="mm-dock__name"><strong data-prayer="next-name">—</strong> · <span data-prayer="next-at">—</span></span>
+    <span class="mm-dock__time">in <span data-prayer="countdown">—</span></span>
+    <span class="mm-dock__go" aria-hidden="true">→</span>
+  </a>
   <div class="mm-alerts" data-alerts hidden></div>
   <main id="main">
-<section class="mm-hero mm-hero--v2" aria-labelledby="hero-title" data-hero>
+<section class="mm-hero mm-hero--v4" aria-labelledby="hero-title" data-hero>
     <div class="mm-hero__bg" aria-hidden="true" data-hero-bg>
       <span class="mm-blob mm-blob--1"></span>
       <span class="mm-blob mm-blob--2"></span>
-      <span class="mm-blob mm-blob--3"></span>
       <span class="mm-hero__pattern"></span>
+      <svg class="mm-hero__star" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M100 4 124 48 172 28 152 76 196 100 152 124 172 172 124 152 100 196 76 152 28 172 48 124 4 100 48 76 28 28 76 48Z"/>
+        <rect x="52" y="52" width="96" height="96" transform="rotate(45 100 100)"/>
+        <circle cx="100" cy="100" r="46"/>
+      </svg>
     </div>
-    <div class="sl-container mm-hero__grid">
-      <div class="mm-hero__copy" data-hero-copy>
-        <p class="mm-hero__chip" data-hero-chip><span class="mm-pulse" aria-hidden="true"></span> Upper Darby, Pennsylvania</p>
-        <p class="mm-hero__salam" data-hero-salam><span class="mm-ar" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</span><span class="mm-hero__salam-en">Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh</span></p>
-        <h1 class="sl-display mm-hero__title" id="hero-title">
-          <span class="sl-line mm-hero__line" data-hero-line><span class="mm-line-in">Masjid Al Madinah</span></span>
-          <span class="sl-spectrum mm-hero__second" data-hero-second>Upper Darby Islamic Center</span>
-        </h1>
-        <p class="sl-lead mm-hero__lead" data-hero-lead>A cooperative effort of the Muslim community in Upper Darby — five daily prayers, Jumu’ah, classes and outreach at 201 S 69th Street, just west of Philadelphia.</p>
-        <div class="mm-hero__cta" data-hero-cta>
-          <a class="sl-btn sl-btn--primary sl-btn--lg" href="/prayer-times/" data-magnetic>Prayer times<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="sl-btn sl-btn--ghost sl-btn--lg" href="/contact/" data-magnetic>Plan your visit</a>
+    <div class="sl-container">
+      <div class="mm-hero__grid">
+        <div class="mm-hero__copy" data-hero-copy>
+          <p class="mm-hero__chip" data-hero-chip><span class="mm-pulse" aria-hidden="true"></span> Upper Darby, Pennsylvania</p>
+          <h1 class="sl-display mm-hero__title" id="hero-title">
+            <span class="sl-line mm-hero__line" data-hero-line><span class="mm-line-in">Masjid Al Madinah</span></span>
+            <span class="sl-spectrum mm-hero__second" data-hero-second>Upper Darby Islamic Center</span>
+          </h1>
+          <p class="mm-hero__salam" data-hero-salam><span class="mm-ar" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</span></p>
+          <p class="sl-lead mm-hero__lead" data-hero-lead>A cooperative effort of the Muslim community in Upper Darby — five daily prayers, Jumu’ah, classes and outreach at 201 S 69th Street, just west of Philadelphia.</p>
+          <div class="mm-hero__cta" data-hero-cta>
+            <a class="sl-btn sl-btn--primary sl-btn--lg" href="/prayer-times/" data-magnetic>Prayer times<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="sl-btn sl-btn--ghost sl-btn--lg" href="/contact/" data-magnetic>Plan your visit</a>
+          </div>
+          <ul class="mm-hero__facts" data-hero-note>
+            <li>Est. 1998</li>
+            <li>15,000 sq ft</li>
+            <li>Five daily prayers</li>
+            <li>Jumu’ah every Friday</li>
+          </ul>
         </div>
-        <p class="mm-hero__note" data-hero-note><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span>Jumu’ah — Bayan <span data-live="jummah.bayan">12:30 PM</span> · Arabic Khutbah <span data-live="jummah.khutbah">1:10 PM</span></span></p>
+        <div class="mm-hero__media" data-hero-media>
+          <span class="mm-hero__glow" aria-hidden="true"></span>
+          <span class="mm-hero__ring" aria-hidden="true" data-hero-ring></span>
+          <figure class="mm-arch mm-arch--frame" data-hero-arch>
+            <img src="/assets/img/gallery-12.jpg" alt="An open Quran resting on a wooden book stand over blue cloth inside the masjid" width="820" height="548" fetchpriority="high">
+          </figure>
+          <div class="mm-stamp" data-hero-float aria-hidden="true"><span>Est.</span><strong>1998</strong><span>Upper Darby</span></div>
+        </div>
       </div>
-      <div class="mm-hero__media" data-hero-media>
-        <span class="mm-hero__glow" aria-hidden="true"></span>
-        <span class="mm-hero__ring" aria-hidden="true" data-hero-ring></span>
-        <figure class="mm-arch mm-arch--main" data-hero-arch>
-          <img src="/assets/img/gallery-12.jpg" alt="An open Quran resting on a wooden book stand over blue cloth inside the masjid" width="820" height="548" fetchpriority="high">
-        </figure>
-        <div class="mm-stamp" data-hero-float aria-hidden="true"><span>Est.</span><strong>1998</strong><span>Upper Darby</span></div>
-        <div class="mm-dial mm-dial--hero" data-hero-float data-prayer-widget>
-          <svg class="mm-dial__svg" viewBox="0 0 120 120" aria-hidden="true"><circle class="mm-dial__bg" cx="60" cy="60" r="52"/><circle class="mm-dial__fg" cx="60" cy="60" r="52" data-dial-ring/></svg>
-          <div class="mm-dial__body">
-            <span class="mm-dial__label">Next iqamah</span>
-            <span class="mm-dial__name"><span data-prayer="next-name">—</span> · <span data-prayer="next-at">—</span></span>
-            <span class="mm-dial__count">in <span data-prayer="countdown">—</span></span>
+
+      <div class="hr-strip" data-prayer-widget data-hero-strip aria-label="Next iqamah countdown">
+        <div class="hr-strip__live">
+          <span class="hr-strip__pulse" aria-hidden="true"></span>
+          <div class="hr-strip__next">
+            <span class="hr-strip__k">Next iqamah</span>
+            <span class="hr-strip__v"><span data-prayer="next-name">—</span><em data-prayer="next-at">—</em></span>
+          </div>
+          <div class="hr-strip__clock">
+            <span class="hr-strip__digits" aria-hidden="true"><span data-hms="h">00</span><i>:</i><span data-hms="m">00</span><i>:</i><span data-hms="s">00</span></span>
+            <span class="hr-strip__until">until iqamah</span>
           </div>
         </div>
+        <ol class="hr-strip__times" aria-label="Today’s iqamah times">
+          <li data-prayer-chip="fajr"><span>Fajr</span><b data-prayer-cell="fajr.iqamah">6:30 AM</b></li>
+          <li data-prayer-chip="sunrise"><span>Sunrise</span><b data-prayer-cell="sunrise.begins">—</b></li>
+          <li data-prayer-chip="dhuhr"><span>Zuhr</span><b data-prayer-cell="dhuhr.iqamah">1:00 PM</b></li>
+          <li data-prayer-chip="asr"><span>Asr</span><b data-prayer-cell="asr.iqamah">3:30 PM</b></li>
+          <li data-prayer-chip="maghrib"><span>Maghrib</span><b data-prayer-cell="maghrib.iqamah">4:47 PM</b></li>
+          <li data-prayer-chip="isha"><span>Isha</span><b data-prayer-cell="isha.iqamah">7:30 PM</b></li>
+        </ol>
+        <a class="hr-strip__all" href="/prayer-times/">Full timetable <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
+      <p class="hr-strip__foot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V11h12v10"/><path d="M12 3c3 3 5 4.6 5 7.2H7C7 7.6 9 6 12 3Z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>Jumu’ah — Bayan <strong><span data-live="jummah.bayan">12:30 PM</span></strong> · Arabic Khutbah <strong><span data-live="jummah.khutbah">1:10 PM</span></strong> · 201 S 69th Street, Upper Darby, PA 19082</span></p>
     </div>
-    <a class="mm-scroll-cue" href="#prayer" data-scroll-cue><span class="mm-scroll-cue__line" aria-hidden="true"></span><span>Scroll</span></a>
+    <a class="mm-scroll-cue" href="#activities" data-scroll-cue><span class="mm-scroll-cue__line" aria-hidden="true"></span><span>Scroll</span></a>
   </section>
-<div class="mm-marquee" aria-hidden="true"><div class="mm-marquee__track"><span class="mm-marquee__item"><span class="mm-ar" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</span><span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Come to prayer · Come to success<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Five daily prayers, every day<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Jumu’ah — Bayan 12:30 PM · Khutbah 1:10 PM<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Sunday School · After School Maktab · Adult Qur’an class<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">201 S 69th Street, Upper Darby, PA 19082<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Est. 1998 · Incorporated 1999<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Dawah · Outreach · New Muslims<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item"><span class="mm-ar" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</span><span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Come to prayer · Come to success<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Five daily prayers, every day<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Jumu’ah — Bayan 12:30 PM · Khutbah 1:10 PM<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Sunday School · After School Maktab · Adult Qur’an class<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">201 S 69th Street, Upper Darby, PA 19082<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Est. 1998 · Incorporated 1999<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Dawah · Outreach · New Muslims<span class="mm-marquee__dot" aria-hidden="true">✦</span></span></div></div>
-<section class="mm-prayer-section" id="prayer" aria-label="Prayer times">
-    <div class="sl-container">
-      <section class="mm-prayer mm-prayer--home" data-prayer-widget aria-labelledby="prayer-home-title">
-      <div class="mm-prayer__top">
-        <div class="mm-prayer__date">
-          <p class="mm-eyebrow">Today at the masjid</p>
-          <p class="mm-prayer__day" id="prayer-home-title"><span data-prayer="weekday">Friday</span>, <span data-prayer="gregorian">December 25, 2026</span></p>
-          <p class="mm-prayer__hijri"><span data-prayer="hijri">15 Rajab 1448 AH</span></p>
-        </div>
-        <div class="mm-next">
-          <span class="mm-next__label">Next iqamah</span>
-          <span class="mm-next__name"><span data-prayer="next-name">Isha</span> · <span data-prayer="next-at">7:30 PM</span></span>
-          <span class="mm-next__count">in <span data-prayer="countdown">68 min</span></span>
-        </div>
-      </div>
-      <div class="mm-prayer__tablewrap">
-        <table class="mm-table">
-          <caption class="sl-sr-only">Prayer and iqamah times for December 25, 2026 in Upper Darby, PA</caption>
-          <thead>
-            <tr><th scope="col">Prayer</th><th scope="col">Begins</th><th scope="col">Iqamah</th></tr>
-          </thead>
-          <tbody>
-        <tr>
-          <th scope="row">Fajr</th>
-          <td data-prayer-cell="fajr.begins">6:00 AM</td>
-          <td data-prayer-cell="fajr.iqamah">6:30 AM</td>
-        </tr>
-        <tr>
-          <th scope="row">Sunrise</th>
-          <td data-prayer-cell="sunrise.begins">7:21 AM</td>
-          <td data-prayer-cell="sunrise.iqamah">—</td>
-        </tr>
-        <tr>
-          <th scope="row">Zuhr</th>
-          <td data-prayer-cell="dhuhr.begins">12:07 PM</td>
-          <td data-prayer-cell="dhuhr.iqamah">1:00 PM</td>
-        </tr>
-        <tr>
-          <th scope="row">Asr</th>
-          <td data-prayer-cell="asr.begins">3:02 PM</td>
-          <td data-prayer-cell="asr.iqamah">3:30 PM</td>
-        </tr>
-        <tr>
-          <th scope="row">Maghrib</th>
-          <td data-prayer-cell="maghrib.begins">4:44 PM</td>
-          <td data-prayer-cell="maghrib.iqamah">4:47 PM</td>
-        </tr>
-        <tr>
-          <th scope="row">Isha</th>
-          <td data-prayer-cell="isha.begins">6:03 PM</td>
-          <td data-prayer-cell="isha.iqamah">7:30 PM</td>
-        </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="mm-prayer__foot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16"/><path d="M6 21V11h12v10"/><path d="M12 3c3 3 5 4.6 5 7.2H7C7 7.6 9 6 12 3Z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span>Jumu’ah — Bayan <strong><span data-live="jummah.bayan">12:30 PM</span></strong> · Arabic Khutbah <strong><span data-live="jummah.khutbah">1:10 PM</span></strong></span></p>
-    </section>
-    </div>
-  </section>
+<div class="mm-marquee" aria-hidden="true"><div class="mm-marquee__track"><span class="mm-marquee__item"><span class="mm-ar" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</span><span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Come to prayer · Come to success<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Five daily prayers, every day<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Adult Qur’an class — Tuesdays & Thursdays after Isha<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Sunday School · After School Maktab · Adult Qur’an class<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">201 S 69th Street, Upper Darby, PA 19082<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Est. 1998 · Incorporated 1999<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Dawah · Outreach · New Muslims<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item"><span class="mm-ar" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</span><span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Come to prayer · Come to success<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Five daily prayers, every day<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Adult Qur’an class — Tuesdays & Thursdays after Isha<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Sunday School · After School Maktab · Adult Qur’an class<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">201 S 69th Street, Upper Darby, PA 19082<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Est. 1998 · Incorporated 1999<span class="mm-marquee__dot" aria-hidden="true">✦</span></span><span class="mm-marquee__item">Dawah · Outreach · New Muslims<span class="mm-marquee__dot" aria-hidden="true">✦</span></span></div></div>
 <section class="mm-stats-band" aria-label="The masjid in numbers">
     <div class="sl-container mm-stats-band__grid">
       <div class="mm-statv" data-reveal><strong data-count="1998" data-count-from="1900" data-count-format="plain">1998</strong><span>Founded in Delaware County</span></div>
@@ -498,6 +476,7 @@
   </main>
   <footer class="sl-footer mm-footer">
     <div class="sl-container">
+      <p class="mm-footer__mark" aria-hidden="true">Masjid Al Madinah</p>
       <div class="mm-footer__top">
         <div class="mm-footer__intro">
           <p class="mm-eyebrow">Visit us</p>

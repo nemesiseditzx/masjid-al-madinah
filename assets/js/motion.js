@@ -89,7 +89,9 @@
       .from('[data-hero-arch] img', { scale: 1.22, duration: 1.7 }, 0.24)
       .from('[data-hero-ring]', { scale: 0.82, rotate: -50, autoAlpha: 0, duration: 1.45 }, 0.3)
       .from('[data-hero-float]', { y: 28, autoAlpha: 0, stagger: 0.12, duration: 0.9 }, 0.86)
-      .from('[data-scroll-cue]', { autoAlpha: 0, y: -8, duration: 0.6 }, 1.05);
+      .from('[data-hero-strip]', { y: 30, autoAlpha: 0, duration: 1.05 }, 0.92)
+      .fromTo('.hr-strip__times li', { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, stagger: 0.05, duration: 0.5 }, 1.15)
+      .from('[data-scroll-cue]', { autoAlpha: 0, y: -8, duration: 0.6 }, 1.2);
     gsap.to('[data-hero-ring]', { rotate: 360, duration: 90, repeat: -1, ease: 'none', delay: 1.6 });
     return tl;
   }

@@ -105,6 +105,7 @@ export default function admin() {
     description: 'Admin panel for Masjid Al Madinah — prayer times, iqamah, Jumu’ah and alerts.',
     noindex: true,
     scripts: ['/assets/js/admin.js'],
+    live: false,
     body,
   };
 }

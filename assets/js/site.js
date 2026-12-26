@@ -83,11 +83,36 @@ function tick() {
     paint();
     remain = remainingMinutes(now);
   }
-  const text = countdownText(remain / 60);
+  const text = countdownText(remain);
   for (const el of $$('[data-prayer="countdown"]')) el.textContent = text;
   updateDial(zonedNowMinutes(now));
   const soon = remain <= 10;
   for (const w of widgets) w.classList.toggle('is-soon', soon);
+  updateHms(remain);
+  markNextChip();
+}
+
+/* big HH : MM : SS countdown in the hero strip */
+function updateHms(remainMinutes) {
+  const digits = $$('[data-hms]');
+  if (!digits.length) return;
+  const total = Math.max(0, Math.round(remainMinutes * 60));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  for (const el of digits) {
+    const k = el.dataset.hms;
+    const v = k === 'h' ? h : k === 'm' ? m : s;
+    const text = String(v).padStart(2, '0');
+    if (el.textContent !== text) el.textContent = text;
+  }
+}
+
+function markNextChip() {
+  const key = schedule && schedule.next ? schedule.next.key : '';
+  for (const chip of $$('[data-prayer-chip]')) {
+    chip.classList.toggle('is-next', chip.dataset.prayerChip === key);
+  }
 }
 
 if (widgets.length) {

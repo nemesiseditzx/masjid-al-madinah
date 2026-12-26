@@ -86,7 +86,6 @@ export function pageHero({ eyebrow, title, lead = '', arabic = '', meta = '' }) 
   return `<section class="mm-page-hero">
     <div class="sl-container">
       <nav class="mm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">${eyebrow}</span></nav>
-      <p class="mm-eyebrow">${eyebrow}</p>
       <h1 class="mm-page-title" data-motion-text="words">${title}</h1>
       ${arabic ? `<p class="mm-ar mm-page-ar" lang="ar" dir="rtl">${arabic}</p>` : ''}
       ${lead ? `<p class="mm-page-lead">${lead}</p>` : ''}
