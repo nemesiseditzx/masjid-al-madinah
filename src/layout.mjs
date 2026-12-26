@@ -33,6 +33,7 @@ function head({ title, description, route, siteUrl, ogImage, jsonLd, isHome, noi
   <link rel="stylesheet" href="/assets/css/starloom.css">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/motion.css">
+  <link rel="stylesheet" href="/assets/css/nocturne.css">
   ${ld}
 </head>`;
 }
@@ -173,6 +174,7 @@ ${body}
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script type="module" src="/assets/js/site.js"></script>
   <script type="module" src="/assets/js/motion.js"></script>
+  <script type="module" src="/assets/js/stars.js"></script>
   ${extraScripts}
 </body>
 </html>

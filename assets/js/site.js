@@ -27,6 +27,7 @@ function paint() {
     set('hijri', schedule.hijri);
     set('next-name', schedule.next.name);
     set('next-at', schedule.next.at);
+    set('when', schedule.next.tomorrow ? 'tomorrow' : 'today');
     for (const key of Object.keys(schedule.times)) {
       const t = schedule.times[key];
       const begins = w.querySelector(`[data-prayer-cell="${key}.begins"]`);
@@ -40,13 +41,6 @@ function paint() {
 
 /* circular progress ring around the hero “next iqamah” card */
 function updateDial(nowMin) {
-  const ring = document.querySelector('[data-dial-ring]');
-  if (!ring) return;
-  const C = ring.getTotalLength ? ring.getTotalLength() : 326.73;
-  if (ring.dataset.mmReady !== '1') {
-    ring.style.strokeDasharray = String(C);
-    ring.dataset.mmReady = '1';
-  }
   const order = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
   const next = schedule.next;
   const target = next.atMin + (next.tomorrow ? 1440 : 0);
@@ -60,7 +54,17 @@ function updateDial(nowMin) {
   const total = Math.max(1, target - prev);
   const remain = Math.max(0, target - nowMin);
   const frac = Math.min(1, Math.max(0, remain / total));
-  ring.style.strokeDashoffset = String(C * frac);
+
+  const ring = document.querySelector('[data-dial-ring]');
+  if (ring) {
+    const C = ring.getTotalLength ? ring.getTotalLength() : 326.73;
+    if (ring.dataset.mmReady !== '1') {
+      ring.style.strokeDasharray = String(C);
+      ring.dataset.mmReady = '1';
+    }
+    ring.style.strokeDashoffset = String(C * frac);
+  }
+  for (const el of $$('[data-prayer-progress]')) el.style.transform = `scaleX(${(1 - frac).toFixed(4)})`;
 }
 
 function remainingMinutes(now) {

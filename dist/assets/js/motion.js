@@ -78,21 +78,16 @@
   function heroIntro() {
     if (!hero) return null;
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    tl.from('[data-hero-chip]', { y: 18, autoAlpha: 0, duration: 0.7 }, 0.05)
-      .from('[data-hero-salam]', { y: 18, autoAlpha: 0, duration: 0.9 }, 0.12)
-      .from('[data-hero-line] .mm-line-in', { yPercent: 118, duration: 1.15, stagger: 0.09 }, 0.2)
-      .from('[data-hero-second]', { y: 36, autoAlpha: 0, duration: 1.1 }, 0.42)
-      .from('[data-hero-lead]', { y: 24, autoAlpha: 0, duration: 0.95 }, 0.56)
-      .from('[data-hero-cta] > *', { y: 20, autoAlpha: 0, stagger: 0.09, duration: 0.8 }, 0.68)
-      .from('[data-hero-note]', { autoAlpha: 0, duration: 0.7 }, 0.84)
-      .fromTo('[data-hero-arch]', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3 }, 0.24)
-      .from('[data-hero-arch] img', { scale: 1.22, duration: 1.7 }, 0.24)
-      .from('[data-hero-ring]', { scale: 0.82, rotate: -50, autoAlpha: 0, duration: 1.45 }, 0.3)
-      .from('[data-hero-float]', { y: 28, autoAlpha: 0, stagger: 0.12, duration: 0.9 }, 0.86)
-      .from('[data-hero-strip]', { y: 30, autoAlpha: 0, duration: 1.05 }, 0.92)
-      .fromTo('.hr-strip__times li', { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, stagger: 0.05, duration: 0.5 }, 1.15)
-      .from('[data-scroll-cue]', { autoAlpha: 0, y: -8, duration: 0.6 }, 1.2);
-    gsap.to('[data-hero-ring]', { rotate: 360, duration: 90, repeat: -1, ease: 'none', delay: 1.6 });
+    tl.from('[data-hero-chip]', { y: 16, autoAlpha: 0, duration: 0.7 }, 0.05)
+      .from('[data-hero-line]', { yPercent: 112, duration: 1.2, stagger: 0.11 }, 0.12)
+      .from('[data-hero-second]', { y: 26, autoAlpha: 0, duration: 1.0 }, 0.36)
+      .from('[data-hero-salam]', { y: 18, autoAlpha: 0, duration: 0.9 }, 0.46)
+      .from('[data-hero-lead]', { y: 22, autoAlpha: 0, duration: 0.9 }, 0.55)
+      .from('[data-hero-cta] > *', { y: 18, autoAlpha: 0, stagger: 0.08, duration: 0.8 }, 0.64)
+      .from('[data-hero-note] li', { y: 14, autoAlpha: 0, stagger: 0.06, duration: 0.7 }, 0.74)
+      .from('[data-hero-strip]', { y: 36, autoAlpha: 0, duration: 1.15 }, 0.55)
+      .fromTo('.nx-times li', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, stagger: 0.05, duration: 0.45 }, 1.0)
+      .from('[data-scroll-cue]', { autoAlpha: 0, y: -6, duration: 0.6 }, 1.2);
     return tl;
   }
 
