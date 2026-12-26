@@ -79,6 +79,8 @@
     if (!hero) return null;
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
     tl.from('[data-hero-chip]', { y: 16, autoAlpha: 0, duration: 0.7 }, 0.05)
+      .fromTo('[data-hero-arch]', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.25 }, 0.15)
+      .from('[data-hero-arch] img', { scale: 1.18, duration: 1.5 }, 0.15)
       .from('[data-hero-line]', { yPercent: 112, duration: 1.2, stagger: 0.11 }, 0.12)
       .from('[data-hero-second]', { y: 26, autoAlpha: 0, duration: 1.0 }, 0.36)
       .from('[data-hero-salam]', { y: 18, autoAlpha: 0, duration: 0.9 }, 0.46)

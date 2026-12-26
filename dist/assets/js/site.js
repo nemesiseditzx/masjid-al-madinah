@@ -216,7 +216,7 @@ themeBtn?.addEventListener('click', () => {
   const next = dark ? 'light' : 'dark';
   document.documentElement.setAttribute('data-mode', next);
   try {
-    localStorage.setItem('mm-mode', next);
+    localStorage.setItem('mm-mode2', next);
   } catch {}
   syncThemeLabel();
 });

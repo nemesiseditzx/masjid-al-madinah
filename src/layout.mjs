@@ -3,7 +3,8 @@ import { icon, logoMark, esc } from './ui.mjs';
 
 const THEME_SCRIPT = `(function(){try{var m=localStorage.getItem('mm-mode');if(m!=='dark'&&m!=='light'){m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-mode',m);}catch(e){document.documentElement.setAttribute('data-mode','light');}})();`;
 
-function head({ title, description, route, siteUrl, ogImage, jsonLd, isHome, noindex }) {
+function head({ title, description, route, siteUrl, ogImage, jsonLd, isHome, noindex, assetV = '' }) {
+  const v = assetV ? `?v=${assetV}` : '';
   const fullTitle = isHome ? title : `${title} — ${SITE.name}`;
   const canonical = `${siteUrl}${route}`;
   const og = `${siteUrl}${ogImage || '/assets/img/mosque-sheikh.jpg'}`;
@@ -13,7 +14,7 @@ function head({ title, description, route, siteUrl, ogImage, jsonLd, isHome, noi
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/theme.js${v}"></script>
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${canonical}">
@@ -30,10 +31,10 @@ function head({ title, description, route, siteUrl, ogImage, jsonLd, isHome, noi
   <link rel="apple-touch-icon" href="/assets/img/logo.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/starloom.css">
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/assets/css/motion.css">
-  <link rel="stylesheet" href="/assets/css/nocturne.css">
+  <link rel="stylesheet" href="/assets/css/starloom.css${v}">
+  <link rel="stylesheet" href="/assets/css/site.css${v}">
+  <link rel="stylesheet" href="/assets/css/motion.css${v}">
+  <link rel="stylesheet" href="/assets/css/nocturne.css${v}">
   ${ld}
 </head>`;
 }
@@ -141,9 +142,10 @@ function footer() {
   </footer>`;
 }
 
-export function renderLayout({ route, title, description, body, jsonLd = [], siteUrl, ogImage, isHome = false, bodyClass = '', noindex = false, scripts = [], live = true }) {
-  const extraScripts = scripts.map((src) => `<script type="module" src="${src}"></script>`).join('\n  ');
-  return `${head({ title, description, route, siteUrl, ogImage, jsonLd, isHome, noindex })}
+export function renderLayout({ route, title, description, body, jsonLd = [], siteUrl, ogImage, isHome = false, bodyClass = '', noindex = false, scripts = [], live = true, assetV = '' }) {
+  const v = assetV ? `?v=${assetV}` : '';
+  const extraScripts = scripts.map((src) => `<script type="module" src="${src}${v}"></script>`).join('\n  ');
+  return `${head({ title, description, route, siteUrl, ogImage, jsonLd, isHome, noindex, assetV })}
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
   <a class="sl-sr-only sl-skip" href="#main">Skip to content</a>
   <div class="mm-progress" data-progress aria-hidden="true"></div>
@@ -169,12 +171,12 @@ ${body}
       <figcaption data-lightbox-cap></figcaption>
     </figure>
   </dialog>
-  <script src="/assets/vendor/gsap.min.js" defer></script>
-  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/assets/vendor/lenis.min.js" defer></script>
-  <script type="module" src="/assets/js/site.js"></script>
-  <script type="module" src="/assets/js/motion.js"></script>
-  <script type="module" src="/assets/js/stars.js"></script>
+  <script src="/assets/vendor/gsap.min.js${v}" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js${v}" defer></script>
+  <script src="/assets/vendor/lenis.min.js${v}" defer></script>
+  <script type="module" src="/assets/js/site.js${v}"></script>
+  <script type="module" src="/assets/js/motion.js${v}"></script>
+  <script type="module" src="/assets/js/stars.js${v}"></script>
   ${extraScripts}
 </body>
 </html>

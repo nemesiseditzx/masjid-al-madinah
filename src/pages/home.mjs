@@ -55,7 +55,7 @@ const hero = () => `<section class="nx-hero" aria-labelledby="hero-title" data-h
         <p class="nx-hero__lead" data-hero-lead>A cooperative effort of the Muslim community in Upper Darby — five daily prayers, Jumu’ah, classes and outreach at ${SITE.address.street}, just west of Philadelphia.</p>
         <div class="nx-hero__cta" data-hero-cta>
           <a class="sl-btn sl-btn--primary sl-btn--lg" href="/prayer-times/" data-magnetic>Prayer times${icon('arrow', { size: 18 })}</a>
-          <a class="sl-btn sl-btn--ghost sl-btn--lg" href="/contact/" data-magnetic>Plan your visit</a>
+          <a class="sl-btn sl-btn--ghost sl-btn--lg" href="/donate/" data-magnetic>Donate${icon('heart', { size: 18 })}</a>
         </div>
         <ul class="nx-hero__facts" data-hero-note>
           <li><strong>1998</strong><span>Established</span></li>
@@ -65,7 +65,11 @@ const hero = () => `<section class="nx-hero" aria-labelledby="hero-title" data-h
         </ul>
       </div>
 
-      <div class="nx-now" role="group" data-hero-strip data-hero-media data-prayer-widget aria-label="Next iqamah countdown">
+      <div class="nx-hero__stack" data-hero-media>
+        <figure class="nx-hero__arch" data-hero-arch>
+          <img src="/assets/img/dawah-6.jpg" alt="Men seated in rows inside the prayer hall at Masjid Al Madinah" width="820" height="421" fetchpriority="high">
+        </figure>
+        <div class="nx-now" role="group" data-hero-strip data-prayer-widget aria-label="Next iqamah countdown">
         <div class="nx-now__top">
           <p class="nx-now__k"><span class="nx-dot" aria-hidden="true"></span> Next iqamah</p>
           <p class="nx-now__mosque">${icon('mosque', { size: 15 })}<span>Jumu’ah · Bayan <strong><span data-live="jummah.bayan">${SITE.jummah.bayan}</span></strong> · Khutbah <strong><span data-live="jummah.khutbah">${SITE.jummah.khutbah}</span></strong></span></p>
@@ -81,7 +85,8 @@ const hero = () => `<section class="nx-hero" aria-labelledby="hero-title" data-h
         <ol class="nx-times" aria-label="Daily prayer times">
           ${TIMES_STRIP.map(([key, label, cell, fallback]) => `<li data-prayer-chip="${key}"><span>${label}</span><b data-prayer-cell="${cell}">${fallback}</b></li>`).join('\n          ')}
         </ol>
-        <a class="nx-now__link" href="/prayer-times/">Full timetable ${icon('arrow', { size: 14 })}</a>
+          <a class="nx-now__link" href="/prayer-times/">Full timetable ${icon('arrow', { size: 14 })}</a>
+        </div>
       </div>
     </div>
     <div class="sl-container nx-hero__foot">
@@ -107,6 +112,12 @@ const welcome = () => `<section class="sl-section nx-welcome" id="welcome" aria-
           <p style="margin-top:14px"><a class="mm-link" href="/about/">Read our story ${icon('arrow', { size: 16 })}</a></p>
         </div>
       </div>
+      <ul class="nx-photo3">
+        <li class="sl-rise"><figure><img src="/assets/img/school-qari.jpg" alt="A Qari reciting the Qur’an with students" loading="lazy" width="900" height="620"></figure></li>
+        <li class="sl-rise"><figure><img src="/assets/img/dawah-1.jpg" alt="Guests at a Masjid Al Madinah open house" loading="lazy" width="820" height="364"></figure></li>
+        <li class="sl-rise"><figure><img src="/assets/img/gallery-08.jpg" alt="Row of ornate Quran volumes on a shelf" loading="lazy" width="768" height="514"></figure></li>
+        <li class="sl-rise"><figure><img src="/assets/img/school-salat.jpg" alt="Men standing in prayer at the masjid" loading="lazy" width="900" height="596"></figure></li>
+      </ul>
       <ul class="nx-stats">
         <li class="sl-rise"><strong data-count="1998" data-count-from="1900" data-count-format="plain">1998</strong><span>Founded in Delaware County</span></li>
         <li class="sl-rise"><strong data-count="15000" data-count-from="0">15,000</strong><span>Square feet on 69th Street</span></li>
@@ -129,6 +140,50 @@ const jummah = () => `<section class="nx-jummah" aria-labelledby="jummah-title">
           <div><dt>Arabic Khutbah</dt><dd><span data-live="jummah.khutbah">${SITE.jummah.khutbah}</span></dd></div>
           <div><dt>Address</dt><dd>${SITE.address.street},<br>${SITE.address.city}, ${SITE.address.state} ${SITE.address.zip}</dd></div>
         </dl>
+      </div>
+    </div>
+  </section>`;
+
+const SERVICE_IMG = {
+  'daily-prayers': '/assets/img/gallery-11.jpg',
+  classes: '/assets/img/school-qari.jpg',
+  marriage: '/assets/img/event-eid.jpg',
+  'youth-family': '/assets/img/school-salat.jpg',
+  funeral: '/assets/img/mosque-putrajaya.jpg',
+  improvement: '/assets/img/gallery-09.jpg',
+};
+
+const MOSAIC = [
+  { src: '/assets/img/gallery-01.jpg', alt: 'Islamic reminder graphic from the Masjid Al Madinah community' },
+  { src: '/assets/img/dawah-3.jpg', alt: 'Guests at a Masjid Al Madinah dawah event' },
+  { src: '/assets/img/gallery-02.jpg', alt: 'Ramadan reminder graphic from the masjid' },
+  { src: '/assets/img/gallery-03.jpg', alt: 'Community reminder graphic from Masjid Al Madinah' },
+  { src: '/assets/img/school-qari.jpg', alt: 'A Qari reciting the Qur’an with students' },
+  { src: '/assets/img/gallery-04.jpg', alt: 'Islamic reminder graphic shared by the masjid' },
+  { src: '/assets/img/dawah-4.jpg', alt: 'Community members at a masjid gathering' },
+  { src: '/assets/img/gallery-05.jpg', alt: 'Masjid Al Madinah reminder graphic' },
+  { src: '/assets/img/school-salat.jpg', alt: 'Men standing in prayer at the masjid' },
+  { src: '/assets/img/gallery-06.jpg', alt: 'Islamic reminder graphic from the masjid community' },
+  { src: '/assets/img/event-eid.jpg', alt: 'Eid celebration at Masjid Al Madinah' },
+  { src: '/assets/img/gallery-07.jpg', alt: 'Masjid Al Madinah reminder graphic' },
+  { src: '/assets/img/mosque-putrajaya.jpg', alt: 'Mosque dome reflected in water' },
+  { src: '/assets/img/gallery-10.jpg', alt: 'Office desk with a black chair and framed Arabic calligraphy at the masjid' },
+];
+
+const mosaic = () => `<section class="sl-section nx-mosaic" id="gallery" aria-labelledby="gallery-title">
+    <div class="sl-container">
+      ${sectionHead({
+        eyebrow: 'From our community',
+        title: 'Life at Masjid Al Madinah',
+        lead: 'Reminders, classes, Eid gatherings and quiet moments from the masjid — tap any photo to open it.',
+        id: 'gallery-title',
+      })}
+      <div class="nx-mosaic__grid">
+        ${MOSAIC.map(
+          (m) => `<button class="nx-tile sl-rise" type="button" data-lightbox-src="${m.src}" data-lightbox-alt="${m.alt}" aria-label="Open photo: ${m.alt}">
+          <img src="${m.src}" alt="${m.alt}" loading="lazy" decoding="async">
+        </button>`
+        ).join('\n        ')}
       </div>
     </div>
   </section>`;
@@ -163,8 +218,9 @@ const services = () => `<section class="sl-section mm-band" id="services" aria-l
       })}
       <ol class="mm-rows">
         ${SERVICES.map(
-          (sv, i) => `<li class="mm-row sl-rise">
+          (sv, i) => `<li class="mm-row mm-row--img sl-rise">
           <span class="mm-row__num">${String(i + 1).padStart(2, '0')}</span>
+          <span class="mm-row__thumb"><img src="${SERVICE_IMG[sv.id] || '/assets/img/gallery-11.jpg'}" alt="" loading="lazy" width="200" height="140"></span>
           <h3 class="mm-row__title"><a href="/services/#${sv.id}">${sv.title}</a></h3>
           <p class="mm-row__text">${sv.text}</p>
           <span class="mm-row__arrow" aria-hidden="true">${icon('arrowUpRight', { size: 22 })}</span>
@@ -274,6 +330,10 @@ const visit = () => `<section class="sl-section mm-visit" id="visit" aria-labell
           <a class="sl-btn sl-btn--primary sl-btn--md" href="${SITE.mapLink}" target="_blank" rel="noopener" data-magnetic>Get directions${icon('arrowUpRight', { size: 17 })}</a>
           <a class="sl-btn sl-btn--ghost sl-btn--md" href="/contact/" data-magnetic>Contact page</a>
         </div>
+        <figure class="nx-qr">
+          <img src="/assets/img/whatsapp.jpg" alt="QR code for the Masjid Al Madinah WhatsApp community group" width="471" height="626" loading="lazy">
+          <figcaption><a href="${SITE.whatsapp}" target="_blank" rel="noopener">Scan or tap to join the WhatsApp group ${icon('arrowUpRight', { size: 14 })}</a></figcaption>
+        </figure>
       </div>
       <div class="mm-visit__map sl-rise">
         <iframe title="Map showing Masjid Al Madinah at 201 S 69th Street, Upper Darby, PA" src="${SITE.mapEmbed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -288,6 +348,6 @@ export default function home() {
     description: SITE.description,
     isHome: true,
     ogImage: '/assets/img/gallery-08.jpg',
-    body: [hero(), marquee(), welcome(), jummah(), activities(), services(), film(), give(), events(), quran(), visit()].join('\n'),
+    body: [hero(), marquee(), give(), welcome(), jummah(), activities(), services(), film(), mosaic(), events(), quran(), visit()].join('\n'),
   };
 }

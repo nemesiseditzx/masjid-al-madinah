@@ -5,6 +5,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 import { renderLayout, mosqueJsonLd } from './src/layout.mjs';
@@ -27,6 +28,24 @@ import admin from './src/pages/admin.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(__dirname, 'dist');
 const SITE_URL = (process.env.SITE_URL || 'https://masjid-al-madinah.vercel.app').replace(/\/$/, '');
+
+/** Cache-busting fingerprint for CSS + JS (changes whenever any asset changes). */
+const ASSET_V = (() => {
+  const hash = crypto.createHash('sha1');
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const file = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(file);
+      else {
+        hash.update(path.relative(__dirname, file));
+        hash.update(fs.readFileSync(file));
+      }
+    }
+  };
+  walk(path.join(__dirname, 'assets', 'css'));
+  walk(path.join(__dirname, 'assets', 'js'));
+  return hash.digest('hex').slice(0, 10);
+})();
 
 const PAGES = [
   home,
@@ -83,13 +102,13 @@ function build() {
     const page = loader();
     const jsonLd = [];
     if (page.isHome) jsonLd.push(mosqueJsonLd(SITE_URL));
-    const html = renderLayout({ ...page, jsonLd, siteUrl: SITE_URL });
+    const html = renderLayout({ ...page, jsonLd, siteUrl: SITE_URL, assetV: ASSET_V });
     writeRoute(page.route, html);
     built.push(page.route);
   }
 
   const nf = notFound();
-  const nfHtml = renderLayout({ ...nf, jsonLd: [], siteUrl: SITE_URL }).replace(
+  const nfHtml = renderLayout({ ...nf, jsonLd: [], siteUrl: SITE_URL, assetV: ASSET_V }).replace(
     '</head>',
     '  <meta name="robots" content="noindex">\n</head>'
   );
