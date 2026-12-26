@@ -1,0 +1,191 @@
+/* ==========================================================================
+   EMERALD — back to the green (v3/v4) look on top of the Nocturne structure.
+   Light = warm ivory + deep emerald + gold accents on dark emerald cards.
+   Dark  = deep emerald night.
+   ========================================================================== */
+
+:root { --nx-display: "Instrument Serif", "Iowan Old Style", Georgia, serif; }
+
+html[data-theme="sage-ivory"][data-mode="light"] {
+  --nx-ink: #fbfaf5;
+  --nx-ink-2: #f2f4ed;
+  --nx-surface: #ffffff;
+  --nx-surface-2: #f6f7f1;
+  --nx-text: #0e1d16;
+  --nx-text-2: #4b5c52;
+  --nx-text-3: #67776d;
+  --nx-gold: #0d5a3c;
+  --nx-gold-hi: #0a452e;
+  --nx-blue: #86b79a;
+  --nx-line: rgba(14, 29, 22, .10);
+  --nx-line-2: rgba(14, 29, 22, .18);
+  --sl-bg: var(--nx-ink);
+  --sl-bg-2: var(--nx-ink-2);
+  --sl-bg-accent: #e4eee0;
+  --sl-surface: var(--nx-surface);
+  --sl-ink: var(--nx-text);
+  --sl-ink-2: var(--nx-text-2);
+  --sl-ink-3: var(--nx-text-3);
+  --sl-line: #dbe4d5;
+  --sl-hairline: var(--nx-line);
+  --sl-primary: #0d5a3c;
+  --sl-primary-hover: #0a452e;
+  --sl-on-primary: #f7f4e8;
+  --sl-spectrum-1: #0d5a3c;
+  --sl-spectrum-2: #2f7a55;
+  --sl-spectrum-3: #9a7a2e;
+  --sl-spectrum-4: #bf9038;
+  --sl-header-material: rgba(251, 250, 245, .82);
+  --sl-shadow-color: rgba(14, 29, 22, .18);
+  --sl-shadow-card: 0 1px 2px rgba(12, 26, 18, .05), 0 24px 50px -30px rgba(12, 26, 18, .28);
+  color-scheme: light;
+}
+
+html[data-theme="sage-ivory"][data-mode="dark"] {
+  --nx-ink: #07100b;
+  --nx-ink-2: #0c1510;
+  --nx-surface: #0f1913;
+  --nx-surface-2: #13251a;
+  --nx-text: #edf3ec;
+  --nx-text-2: #b4c5b9;
+  --nx-text-3: #92a498;
+  --nx-gold: #86c79e;
+  --nx-gold-hi: #a3d7b4;
+  --nx-blue: #6fa886;
+  --nx-line: rgba(255, 255, 255, .1);
+  --nx-line-2: rgba(255, 255, 255, .18);
+  --sl-bg: var(--nx-ink);
+  --sl-bg-2: var(--nx-ink-2);
+  --sl-bg-accent: #112519;
+  --sl-surface: var(--nx-surface);
+  --sl-ink: var(--nx-text);
+  --sl-ink-2: var(--nx-text-2);
+  --sl-ink-3: var(--nx-text-3);
+  --sl-line: #223328;
+  --sl-hairline: var(--nx-line);
+  --sl-primary: #86c79e;
+  --sl-primary-hover: #a3d7b4;
+  --sl-on-primary: #05130b;
+  --sl-spectrum-1: #7fc79a;
+  --sl-spectrum-2: #a9d39b;
+  --sl-spectrum-3: #d6bd77;
+  --sl-spectrum-4: #e6c482;
+  --sl-header-material: rgba(7, 16, 11, .72);
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Type — Instrument Serif (the look before Nocturne)
+   -------------------------------------------------------------------------- */
+.nx-hero__title { font-weight: 400; letter-spacing: -.03em; line-height: .92; font-size: clamp(3.1rem, 13.6vw, 4.7rem); }
+@media (min-width: 1000px) { .nx-hero__title { font-size: clamp(4rem, 6.3vw, 6.2rem); } }
+.nx-h2, .sl-heading, .mm-page-title { font-weight: 400; }
+.nx-now__name { font-weight: 400; }
+.nx-now__at { font-weight: 400; }
+
+/* --------------------------------------------------------------------------
+   Header — light glass pill on ivory
+   -------------------------------------------------------------------------- */
+body .sl-header__inner { box-shadow: 0 14px 34px -24px rgba(12, 26, 18, .35), inset 0 1px 0 rgba(255, 255, 255, .5); }
+html[data-mode="dark"] body .sl-header__inner { box-shadow: 0 20px 40px -28px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .05); }
+
+/* --------------------------------------------------------------------------
+   Hero — ivory + soft geometric pattern; stars only at night
+   -------------------------------------------------------------------------- */
+html[data-mode="light"] .nx-hero {
+  background:
+    radial-gradient(52rem 30rem at 84% 4%, color-mix(in srgb, #0d5a3c 12%, transparent) 0%, transparent 62%),
+    radial-gradient(44rem 28rem at 2% 100%, color-mix(in srgb, #9a7a2e 11%, transparent) 0%, transparent 60%),
+    var(--sl-bg);
+}
+html[data-mode="light"] .nx-hero__stars { display: none; }
+html[data-mode="light"] .nx-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(45deg, color-mix(in srgb, #0d5a3c 5%, transparent) 1px, transparent 1px),
+    linear-gradient(-45deg, color-mix(in srgb, #0d5a3c 5%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: linear-gradient(105deg, transparent 8%, rgba(0, 0, 0, .55) 46%, #000 86%);
+  mask-image: linear-gradient(105deg, transparent 8%, rgba(0, 0, 0, .55) 46%, #000 86%);
+}
+html[data-mode="dark"] .nx-hero {
+  background:
+    radial-gradient(80rem 44rem at 80% 6%, color-mix(in srgb, #1f7a54 22%, transparent) 0%, transparent 62%),
+    radial-gradient(60rem 36rem at 4% 96%, color-mix(in srgb, #9a7a2e 14%, transparent) 0%, transparent 64%),
+    var(--sl-bg);
+}
+html[data-mode="light"] .nx-hero__arch { box-shadow: 0 40px 70px -42px rgba(7, 38, 25, .55); }
+html[data-mode="light"] .nx-hero__arch::after { background: linear-gradient(180deg, transparent, color-mix(in srgb, #0b3a28 50%, transparent) 78%, #0b3a28 100%); }
+html[data-mode="light"] .nx-hero__glow--gold { background: radial-gradient(closest-side, color-mix(in srgb, #0d5a3c 26%, transparent), transparent 72%); }
+html[data-mode="light"] .nx-hero__glow--blue { background: radial-gradient(closest-side, color-mix(in srgb, #9a7a2e 20%, transparent), transparent 72%); }
+
+/* --------------------------------------------------------------------------
+   The iqamah card — deep emerald in daylight (the old prayer strip), glass at night
+   -------------------------------------------------------------------------- */
+html[data-mode="light"] .nx-now {
+  background: radial-gradient(130% 170% at 0% 0%, #16613f 0%, #0b3a28 56%, #072619 100%);
+  border-color: rgba(255, 255, 255, .14);
+  color: #f4f1e4;
+  box-shadow: 0 38px 64px -36px rgba(7, 38, 25, .68), inset 0 1px 0 rgba(255, 255, 255, .09);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html[data-mode="light"] .nx-now::before { background: radial-gradient(closest-side, rgba(214, 189, 119, .22), transparent 70%); }
+html[data-mode="light"] .nx-now::after { background: linear-gradient(90deg, transparent, #d6bd77, transparent); opacity: .6; }
+html[data-mode="light"] .nx-now__k { color: rgba(244, 241, 228, .82); }
+html[data-mode="light"] .nx-dot { background: #d6bd77; }
+html[data-mode="light"] .nx-now__mosque { color: rgba(244, 241, 228, .72); }
+html[data-mode="light"] .nx-now__mosque svg { color: #d6bd77; }
+html[data-mode="light"] .nx-now__mosque strong { color: #f4f1e4; }
+html[data-mode="light"] .nx-now__name { color: #f8f5ea; }
+html[data-mode="light"] .nx-now__at { color: #e8cf8f; }
+html[data-mode="light"] .nx-now__clock { color: #f8f5ea; }
+html[data-mode="light"] .nx-now__clock i { color: #e8cf8f; }
+html[data-mode="light"] .nx-now__until { color: rgba(244, 241, 228, .78); }
+html[data-mode="light"] .nx-now__bar { background: rgba(255, 255, 255, .16); }
+html[data-mode="light"] .nx-now__bar span { background: linear-gradient(90deg, #d6bd77, #f0dba4); }
+html[data-mode="light"] .nx-now__sub { color: rgba(244, 241, 228, .64); border-color: rgba(255, 255, 255, .14); }
+html[data-mode="light"] .nx-times { border-color: rgba(255, 255, 255, .14); }
+html[data-mode="light"] .nx-times li span { color: rgba(244, 241, 228, .68); }
+html[data-mode="light"] .nx-times li b { color: #f1eddd; }
+html[data-mode="light"] .nx-times li.is-next span { color: #e8cf8f; }
+html[data-mode="light"] .nx-times li.is-next b { color: #ffffff; }
+html[data-mode="light"] .nx-times li.is-next::before { background: #d6bd77; }
+html[data-mode="light"] .nx-now__link { color: #e8cf8f; }
+html[data-mode="light"] .nx-now__link:hover { color: #fbe9b8; }
+html[data-mode="dark"] .nx-now { background: linear-gradient(165deg, color-mix(in srgb, var(--sl-surface) 96%, transparent), color-mix(in srgb, var(--sl-surface) 86%, transparent)); }
+
+/* hero foot + scroll cue on ivory */
+html[data-mode="light"] .nx-scroll i { background: linear-gradient(180deg, #0d5a3c, transparent); }
+
+/* --------------------------------------------------------------------------
+   Footer — the dark emerald bookend again (in light mode)
+   -------------------------------------------------------------------------- */
+html[data-mode="light"] .mm-footer { background: #07241a; color: #e6ede6; border-top: 0; }
+html[data-mode="light"] .mm-footer .mm-eyebrow { color: #e2c987; }
+html[data-mode="light"] .mm-footer .sl-footer__statement { color: #f4f1e4; }
+html[data-mode="light"] .mm-footer .sl-footer__statement .sl-spectrum { -webkit-text-fill-color: #d6bd77; color: #d6bd77; }
+html[data-mode="light"] .mm-footer__addr { color: rgba(230, 237, 230, .86); }
+html[data-mode="light"] .mm-footer__addr a, html[data-mode="light"] .mm-footer__bottom a { color: rgba(230, 237, 230, .92); text-decoration-color: rgba(230, 237, 230, .3); }
+html[data-mode="light"] .mm-footer__col-title { color: rgba(230, 237, 230, .74); }
+html[data-mode="light"] .mm-footer__col a { color: rgba(230, 237, 230, .88); }
+html[data-mode="light"] .mm-footer__col a:hover { color: #ffffff; }
+html[data-mode="light"] .mm-footer__bottom { border-top: 1px solid rgba(255, 255, 255, .1); color: rgba(230, 237, 230, .8); }
+html[data-mode="light"] .mm-credit { color: rgba(230, 237, 230, .72); }
+html[data-mode="light"] .mm-footer__mark { color: rgba(244, 241, 228, .38); }
+html[data-mode="light"] .mm-footer .sl-btn--primary { background: #d6bd77; color: #07241a; box-shadow: none; }
+html[data-mode="light"] .mm-footer .sl-btn--primary:hover { background: #e8cf8f; }
+html[data-mode="light"] .mm-footer .sl-btn--ghost { color: #f4f1e4; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+
+/* --------------------------------------------------------------------------
+   Small accents
+   -------------------------------------------------------------------------- */
+html[data-mode="light"] .nx-tile::after { color: #f0dba4; }
+html[data-mode="light"] .mm-give { background: linear-gradient(180deg, color-mix(in srgb, #0d5a3c 7%, var(--sl-bg)) 0%, var(--sl-bg) 100%); }
+html[data-mode="light"] .nx-jummah__grid { background: linear-gradient(140deg, color-mix(in srgb, #0d5a3c 8%, var(--sl-surface)) 0%, var(--sl-surface) 58%); }
+html[data-mode="light"] .mm-page-hero { background: radial-gradient(60rem 26rem at 50% -10%, color-mix(in srgb, #0d5a3c 10%, transparent) 0%, transparent 70%), var(--sl-bg); }
+html[data-mode="dark"] .mm-page-hero { background: radial-gradient(60rem 26rem at 50% -10%, color-mix(in srgb, #1f7a54 22%, transparent) 0%, transparent 70%), var(--sl-bg); }
+html[data-mode="light"] .mm-amount--any { background: linear-gradient(180deg, #16613f, #0b3a28); color: #f4f1e4; }
+html[data-mode="light"] .mm-amount--any:hover { background: linear-gradient(180deg, #1b6f49, #0d4530); }
+
+html[data-mode="light"] .mm-livebar__k { color: var(--sl-ink-2); }
+html[data-mode="light"] .mm-livebar { background: color-mix(in srgb, #0d5a3c 7%, transparent); border-color: var(--nx-line-2); }

@@ -35,6 +35,7 @@ function head({ title, description, route, siteUrl, ogImage, jsonLd, isHome, noi
   <link rel="stylesheet" href="/assets/css/site.css${v}">
   <link rel="stylesheet" href="/assets/css/motion.css${v}">
   <link rel="stylesheet" href="/assets/css/nocturne.css${v}">
+  <link rel="stylesheet" href="/assets/css/emerald.css${v}">
   ${ld}
 </head>`;
 }
